@@ -1,20 +1,43 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to fill in
- * the whole Weather Dashboard here — read TASK.md, plan the approach with your
- * assistant, and build it in small, understood steps. Replace this component as
- * you go, and record each decision in CHANGELOG.md.
- */
-export function App() {
-  return (
-    <main>
-      <h1>Weather Dashboard — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
-  );
-}
+// import { useState, type FormEvent } from "react";
+// export function App() {
+//     const [search, setSearch] = useState('');
+//     const [city, setCity] = useState('');
+//     const [metric, setMetric] = useState('');
+
+//     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+//       event.preventDefault();
+
+//       alert(`Search: ${search}, City: ${city}, Metric: ${metric}`)
+//     }
+
+//     return (
+//       <main>
+//         <h1>Weather Dashboard</h1>
+//         <form onSubmit={handleSubmit}>
+//           <div>
+//             <label htmlFor="search">Search city: </label>
+//             <input 
+//               type="text" 
+//               id="search"
+//               value={search}
+//               onChange={(e) => setSearch(e.target.value)}
+//               />
+//           </div>
+//           <div>
+//             <label htmlFor="city">List of cities: </label>
+//             <select 
+//               name="city" 
+//               id="city
+//             ">
+//               <option value=""></option>
+//             </select>
+//             <label htmlFor="metric">List of metrics</label>
+//             <select name="metric" id="metric">
+//               <option value=""></option>
+//             </select>
+//           </div>
+//           <button type="submit">submit</button>
+//         </form>
+//       </main>
+//     );
+// }
