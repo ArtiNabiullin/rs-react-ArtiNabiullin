@@ -1,43 +1,44 @@
-// import { useState, type FormEvent } from "react";
-// export function App() {
-//     const [search, setSearch] = useState('');
-//     const [city, setCity] = useState('');
-//     const [metric, setMetric] = useState('');
+import { useState, type ChangeEvent, type FormEvent } from 'react';
+import SearchForm from './SearchForm';
+import type { Units } from './types';
 
-//     const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
-//       event.preventDefault();
+export function App() {
+  const [search, setSearch] = useState('');
+  const [submittedCity, setSubmittedCity] = useState('');
+  const [units, setUnits] = useState<Units>('metric');
 
-//       alert(`Search: ${search}, City: ${city}, Metric: ${metric}`)
-//     }
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
 
-//     return (
-//       <main>
-//         <h1>Weather Dashboard</h1>
-//         <form onSubmit={handleSubmit}>
-//           <div>
-//             <label htmlFor="search">Search city: </label>
-//             <input 
-//               type="text" 
-//               id="search"
-//               value={search}
-//               onChange={(e) => setSearch(e.target.value)}
-//               />
-//           </div>
-//           <div>
-//             <label htmlFor="city">List of cities: </label>
-//             <select 
-//               name="city" 
-//               id="city
-//             ">
-//               <option value=""></option>
-//             </select>
-//             <label htmlFor="metric">List of metrics</label>
-//             <select name="metric" id="metric">
-//               <option value=""></option>
-//             </select>
-//           </div>
-//           <button type="submit">submit</button>
-//         </form>
-//       </main>
-//     );
-// }
+    const trimmedSearch = search.trim();
+
+    if (!trimmedSearch) {
+      setSubmittedCity('');
+      return;
+    }
+
+    setSubmittedCity(trimmedSearch);
+  };
+
+  const handleUnitsChange = (e: ChangeEvent<HTMLSelectElement>) => {
+    const value = e.target.value;
+
+    if (value === 'metric' || value === 'imperial') {
+      setUnits(value);
+    }
+  };
+
+  return (
+    <main>
+      <h1>Weather Dashboard</h1>
+      <SearchForm
+        search={search}
+        units={units}
+        onSearchChange={setSearch}
+        onUnitsChange={handleUnitsChange}
+        onSubmit={handleSubmit}
+      />
+      {submittedCity && <div className="result">You have selected the city: {submittedCity}</div>}
+    </main>
+  );
+}
