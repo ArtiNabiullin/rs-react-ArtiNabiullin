@@ -34,7 +34,7 @@ const SearchForm = ({
           <option value="imperial">Imperial (°F, mph/h)</option>
         </select>
       </div>
-      <button type="submit">submit</button>
+      <button type="submit">Search</button>
     </form>
   );
 };

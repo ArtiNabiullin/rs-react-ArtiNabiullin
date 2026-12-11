@@ -31,3 +31,59 @@
 - **Decision & justification:** The student chose to keep `search` and `units` in `App`, saying «удобнее хранить тут».
 - **Concepts explained:** A child form can remain controlled when its parent owns the values and passes them down with event callbacks.
 - **TODO:** The student will implement `SearchForm` and verify the form still submits correctly and the lint warning is gone.
+
+## 2026-12-10 — Search form extraction implemented
+
+- **Did:** The student extracted the controlled form into `SearchForm`; `App` owns `search` and `units` and passes values and handlers through props.
+- **Options considered:** Followed the previously logged component-boundary and state-ownership choices.
+- **Decision & justification:** Implemented the student's earlier choice to keep form state in `App` and render the form through a child component.
+- **Concepts explained:** Parent-owned state can control child inputs through props and callbacks.
+- **TODO:** Verify lint after the extraction and decide the focus for the first behavior test.
+
+## 2026-12-10 — Revisiting the form test strategy
+
+- **Did:** Revisited the initial test-focus choice before writing the form test.
+- **Options considered:** Test user-visible interaction with RTL and `userEvent`, test extracted pure logic independently, or combine both where appropriate. Criteria: what the test proves for the current form and how tightly it depends on implementation details. Reading: `docs/README.md` → Testing strategy / Vitest / RTL and `docs/TASK.md` → Feature 8.
+- **Decision & justification:** The student chose an RTL user-behavior test, saying «проверяем сначала прямое поведение».
+- **Concepts explained:** A behavior-focused test drives the rendered interface and checks the result a user can observe rather than inspecting React state.
+- **TODO:** The student will write the test for entering a city, selecting units, and submitting; review the empty-input case as an additional behavior.
+
+## 2026-12-11 — Search form behavior tests
+
+- **Did:** Added RTL tests for the heading, entering a city, submitting a trimmed city, empty search, and selecting imperial units.
+- **Options considered:** Followed the selected RTL user-behavior approach rather than inspecting component state or handlers.
+- **Decision & justification:** The student chose to first test direct user-visible behavior.
+- **Concepts explained:** Tests should assert the resulting interface behavior and query the relevant result instead of unrelated elements.
+- **TODO:** Remove the leftover commented query stub, make test descriptions consistently behavior-focused, and format the test file.
+
+## 2026-12-11 — Completing form tests before weather fetching
+
+- **Did:** Chose the next work sequence: finish the current form tests, commit this slice, then plan the weather-fetching stage.
+- **Options considered:** Add a form edge-case test before moving on, or proceed directly to the fetch/loading/error feature. Criteria: close the current form behavior gaps versus advancing to the next task feature.
+- **Decision & justification:** The student chose to finish the tests, commit this slice, and then move to the second stage.
+- **Concepts explained:** A regression test can cover the flow where an existing result is cleared after an empty submission.
+- **TODO:** Update the submit-button query to match its current accessible name, add the submit-success-then-empty-submit test, run the focused test suite, format, and commit.
+
+## 2026-12-11 — Mocked weather-test contract
+
+- **Did:** Chose to define a mocked weather-test contract before implementing the API integration.
+- **Options considered:** Write a weather behavior test against a mock contract first, or define/connect the API service interface before writing its tests. Criteria: clarity of the request/response contract and user-visible behavior. Reading: `docs/README.md` → Testing strategy / Vitest / RTL and `docs/TASK.md` → Feature 8.
+- **Decision & justification:** The student chose to start with a mock contract because the task requires all external calls to be mocked and forbids real network access in tests.
+- **Concepts explained:** A mocked external response makes tests deterministic and independent of network availability.
+- **TODO:** Define what weather information the UI should display and what mocked response is needed; ensure tests actually assert weather data rather than only the submitted city.
+
+## 2026-12-11 — Successful weather result UI
+
+- **Did:** Defined the expected visible weather result for the upcoming mocked search test.
+- **Options considered:** Assert city and temperature with units, or also include a weather description. Criteria: useful user-visible result and what distinguishes fetched weather from a submitted city.
+- **Decision & justification:** The student chose city, temperature with units, and weather description, saying «Более полезная информация для юзера».
+- **Concepts explained:** `SavedLocation` describes stored data and lifecycle; the UI test contract describes what the user sees.
+- **TODO:** Choose the network-mocking approach, then update the weather test so it asserts this result from deterministic mock data.
+
+## 2026-12-11 — Mocking weather requests
+
+- **Did:** Chose the network-mocking tool for the weather tests.
+- **Options considered:** Mock `fetch` with Vitest or intercept HTTP requests with MSW. Criteria: realism of the HTTP interaction, setup effort, and reuse across scenarios. Reading: `docs/TASK.md` → Feature 8.
+- **Decision & justification:** The student chose a Vitest `fetch` mock, saying «Имеется опыт».
+- **Concepts explained:** Replacing `fetch` with a deterministic response prevents tests from depending on network availability.
+- **TODO:** Write the mocked-success test for city, temperature with units, and weather description; also cover loading and a failed request in later slices.
