@@ -42,6 +42,7 @@ export async function fetchWeather(
     city: name,
     temperature: weatherData.current.temperature_2m,
     description: getWeatherDescription(weatherData.current.weather_code),
+    units,
   };
 }
 

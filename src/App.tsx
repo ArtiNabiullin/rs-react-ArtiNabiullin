@@ -6,12 +6,11 @@ import { CityNotFoundError } from './classes';
 
 export function App() {
   const [search, setSearch] = useState('');
-  const [submittedCity, setSubmittedCity] = useState('');
   const [units, setUnits] = useState<Units>('metric');
   const [submittedSearch, setSubmittedSearch] = useState<SubmittedSearch | null>(null);
 
   const [weather, setWeather] = useState<WeatherData | null>(null);
-  const [error, setError] = useState<string | null>(null);
+  const [errorPromise, setErrorPromise] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -21,25 +20,22 @@ export function App() {
 
     if (!trimmedSearch) {
       setSubmittedSearch(null);
-      setSubmittedCity('');
+      setIsLoading(false);
+      setErrorPromise(null);
       return;
     }
 
     setSubmittedSearch({ city: trimmedSearch, units });
-
-    setSubmittedCity(trimmedSearch);
+    setIsLoading(true);
+    setErrorPromise(null);
   };
 
   useEffect(() => {
     if (!submittedSearch) {
-      setIsLoading(false);
       return;
     }
 
     const controller = new AbortController();
-
-    setIsLoading(true);
-    setError(null);
 
     fetchWeather(submittedSearch.city, submittedSearch.units, controller.signal)
       .then((data) => {
@@ -49,9 +45,9 @@ export function App() {
         if (controller.signal.aborted) return;
 
         if (error instanceof CityNotFoundError) {
-          setError('City not found. Check the name.');
+          setErrorPromise('City not found. Check the name.');
         } else {
-          setError('Unable to load the weather. Please try again.');
+          setErrorPromise('Unable to load the weather. Please try again.');
         }
       })
       .finally(() => {
@@ -79,7 +75,18 @@ export function App() {
         onUnitsChange={handleUnitsChange}
         onSubmit={handleSubmit}
       />
-      {submittedCity && <div className="result">You have selected the city: {submittedCity}</div>}
+      {isLoading && <output>Loading weather...</output>}
+      {errorPromise && <p role="alert">{errorPromise}</p>}
+      {weather && (isLoading || errorPromise) && <p>Data from the previous search are shown</p>}
+      {weather && (
+        <section aria-label="Current weather">
+          <div>City: {weather.city}</div>
+          <div>
+            Temperature: {weather.temperature} {weather.units === 'imperial' ? '°F' : '°C'}
+          </div>
+          <div>Description: {weather.description}</div>
+        </section>
+      )}
     </main>
   );
 }

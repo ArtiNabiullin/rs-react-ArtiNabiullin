@@ -127,3 +127,27 @@
 - **Decision & justification:** The student chose a dedicated `CityNotFoundError` because it is more understandable.
 - **Concepts explained:** A distinct error type lets UI code handle a missing city separately; `instanceof` distinguishes it from other failures, while checking the abort signal keeps cancellation out of user-facing errors.
 - **TODO:** Render loading, weather success, and error states in the UI; type and test API response parsing.
+
+## 2026-12-13 — Keeping the previous weather result
+
+- **Did:** Chose to retain the last successful weather data when a new search is loading or fails.
+- **Options considered:** Clear old weather as a new search starts, or preserve the previous result. Criteria: what remains useful during a slow request or failure and how the UI communicates freshness.
+- **Decision & justification:** The student chose to preserve the previous result because it is useful during a long wait or an error.
+- **Concepts explained:** Keeping data in state is separate from deciding how to label it in the UI while a newer request is pending.
+- **TODO:** Explicitly label the retained card while a new request is pending or has failed; add a focused test for that behavior.
+
+## 2026-12-13 — Labeling retained weather
+
+- **Did:** Chose to explicitly mark retained weather data as a previous result.
+- **Options considered:** Add a visible status label for the retained card, or leave the card unmarked and show loading/error separately. Criteria: distinguishability of current versus old data and testability.
+- **Decision & justification:** The student chose an explicit label, saying «явно отметить».
+- **Concepts explained:** `weather` can remain in state while `isLoading` or `error` signals that the displayed card is not the latest successful response.
+- **TODO:** Add the label in the UI and test it during a pending request and after a failed refresh.
+
+## 2026-12-13 — Units stored with weather result
+
+- **Did:** Chose to associate the units used for a request with its returned weather data.
+- **Options considered:** Add `units` to `WeatherData`, or store an `{ data, units }` wrapper in `App`. Criteria: whether units belong with a weather record or screen state, reuse for saved locations, and testability. Reading: `docs/TASK.md` → Feature 4 and `src/types.ts`.
+- **Decision & justification:** The student chose adding `units` to `WeatherData` because «Так будет более удобно».
+- **Concepts explained:** A retained result needs to keep the units under which its temperature was fetched, independently of the current form selection.
+- **TODO:** Update `WeatherData`, return the request units from `fetchWeather`, and render the card's unit label from `weather.units`.

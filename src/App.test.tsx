@@ -8,7 +8,7 @@ vi.mock('./api/fetchWeather', () => ({
   fetchWeather: vi.fn(),
 }));
 
-describe('App', () => {
+describe('App rendering and initial state', () => {
   afterEach(() => {
     vi.resetAllMocks();
   });
@@ -22,56 +22,11 @@ describe('App', () => {
     const user = userEvent.setup();
     render(<App />);
 
-    const searchInput = screen.getByRole('textbox', { name: /search/i });
+    const searchInput = screen.getByRole('textbox', { name: /search/iu });
 
     await user.type(searchInput, 'Moscow');
 
     expect(searchInput).toHaveValue('Moscow');
-  });
-
-  it('displays the city after the form is submitted', async () => {
-    const user = userEvent.setup();
-
-    vi.mocked(fetchWeather).mockResolvedValueOnce({
-      city: 'London',
-      temperature: 15,
-      description: 'cloudy',
-    });
-
-    render(<App />);
-
-    const searchInput = screen.getByRole('textbox', { name: /search/i });
-
-    await user.type(searchInput, '  London  ');
-    await user.click(screen.getByRole('button', { name: /search/i }));
-
-    const resultMessage = await screen.findByText(/you have selected the city:/i);
-
-    expect(resultMessage).toHaveTextContent(/you have selected the city:\s*London$/i);
-  });
-
-  it('does not show results for an empty search', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const searchInput = screen.getByRole('textbox', { name: /search/i });
-
-    await user.type(searchInput, '{enter}');
-
-    const resultMessage = screen.queryByText(/you have selected the city:/i);
-
-    expect(resultMessage).not.toBeInTheDocument();
-  });
-
-  it('the selected units of measurement work correctly', async () => {
-    const user = userEvent.setup();
-    render(<App />);
-
-    const unitsSelect = screen.getByRole('combobox', { name: /units/i });
-
-    await user.selectOptions(unitsSelect, 'imperial');
-
-    expect(unitsSelect).toHaveValue('imperial');
   });
 
   it('fetches and displays weather data for Moscow', async () => {
@@ -81,21 +36,69 @@ describe('App', () => {
       city: 'Moscow',
       temperature: 15,
       description: 'cloudy',
+      units: 'metric',
     });
 
     render(<App />);
 
-    const searchInput = screen.getByRole('textbox', { name: /search/i });
-    const submitButton = screen.getByRole('button', { name: /search/i });
+    const searchInput = screen.getByRole('textbox', { name: /search/iu });
+    const submitButton = screen.getByRole('button', { name: /search/iu });
 
     await user.type(searchInput, 'Moscow');
     await user.click(submitButton);
 
-    const resultCity = await screen.findByText(/Moscow/i);
-    const resultTemperature = screen.getByText(/15\s*°C/i);
-    const resultDescription = screen.getByText(/cloudy/i);
-    expect(resultCity).toBeInTheDocument();
-    expect(resultTemperature).toBeInTheDocument();
-    expect(resultDescription).toBeInTheDocument();
+    expect(await screen.findByText(/Moscow/iu)).toBeInTheDocument();
+    expect(screen.getByText(/15\s*°C/iu)).toBeInTheDocument();
+    expect(screen.getByText(/cloudy/iu)).toBeInTheDocument();
+  });
+});
+
+describe('App search and units behavior', () => {
+  afterEach(() => {
+    vi.resetAllMocks();
+  });
+
+  it('displays the city after the form is submitted', async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(fetchWeather).mockResolvedValueOnce({
+      city: 'London',
+      temperature: 15,
+      description: 'cloudy',
+      units: 'metric',
+    });
+
+    render(<App />);
+
+    const searchInput = screen.getByRole('textbox', { name: /search/iu });
+
+    await user.type(searchInput, '  London  ');
+    await user.click(screen.getByRole('button', { name: /search/iu }));
+
+    expect(await screen.findByText(/City:/iu)).toHaveTextContent(/City:\s*London$/iu);
+  });
+
+  it('does not show results for an empty search', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const searchInput = screen.getByRole('textbox', { name: /search/iu });
+
+    await user.type(searchInput, '{enter}');
+
+    const resultMessage = screen.queryByText(/you have selected the city:/iu);
+
+    expect(resultMessage).not.toBeInTheDocument();
+  });
+
+  it('the selected units of measurement work correctly', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const unitsSelect = screen.getByRole('combobox', { name: /units/iu });
+
+    await user.selectOptions(unitsSelect, 'imperial');
+
+    expect(unitsSelect).toHaveValue('imperial');
   });
 });
