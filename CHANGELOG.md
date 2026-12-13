@@ -87,3 +87,43 @@
 - **Decision & justification:** The student chose a Vitest `fetch` mock, saying «Имеется опыт».
 - **Concepts explained:** Replacing `fetch` with a deterministic response prevents tests from depending on network availability.
 - **TODO:** Write the mocked-success test for city, temperature with units, and weather description; also cover loading and a failed request in later slices.
+
+## 2026-12-11 — Weather data source
+
+- **Did:** Chose the data source for the weather dashboard.
+- **Options considered:** Open-Meteo public API or a small local mock. Criteria: demonstrating real city/weather lookup, data transformation for the UI, and external dependencies. Reading: `docs/TASK.md` → What you'll build and Feature 3.
+- **Decision & justification:** The student chose Open-Meteo because it is recommended in the assignment.
+- **Concepts explained:** A weather API can require separate geocoding and forecast requests; tests should continue using mocked responses.
+- **TODO:** Decide the effect cleanup strategy, then plan the request lifecycle before implementing the API integration.
+
+## 2026-12-11 — Search effect cleanup
+
+- **Did:** Chose how to clean up an in-flight city search request when a new search starts or the component unmounts.
+- **Options considered:** Abort the request with `AbortController`, or let it finish and ignore stale responses. Criteria: cancellation support, preventing an old response from overwriting newer results, and unmount behavior. Reading: `docs/hooks.md` → Basic Hooks (`useEffect`) and `docs/TASK.md` → Feature 6.
+- **Decision & justification:** The student chose `AbortController`, saying «защищает от состояние гонки запросов».
+- **Concepts explained:** Cancellation prevents an older request from completing into the UI after the user starts a newer search.
+- **TODO:** Sketch the request flow and UI states, then implement the effect and mocked tests in small slices.
+
+## 2026-12-11 — Units change behavior
+
+- **Did:** Decided how changing units interacts with an existing weather result.
+- **Options considered:** Units selected at submit time apply only to that search and later searches, or changing units immediately refetches the current city. Criteria: selector behavior, avoiding unnecessary requests, and stale-response handling. Reading: `docs/TASK.md` → Features 2 and 6; `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** The student chose to apply the selected units to the submitted search only, saying «выбранные единицы применяются к текущему поиску и сохраняются вместе с найденным (и добавленным в список) местоположением».
+- **Concepts explained:** An effect only reruns when a value it depends on changes; the submitted search can capture a snapshot of the current units.
+- **TODO:** Keep current success output limited to the agreed city, temperature with units, and description; finish specifying loading/error states and response mapping before implementation.
+
+## 2026-12-11 — Search error messaging
+
+- **Did:** Chose the error-message scope for the initial weather search.
+- **Options considered:** Use one general human-readable request-failure message plus a separate city-not-found message, or distinguish invalid requests and network/server failures with separate messages and retry. Criteria: user actionability, avoiding technical details, and test complexity. Reading: `docs/TASK.md` → Feature 3.
+- **Decision & justification:** The student chose a general message plus a city-not-found message, citing the requirement for a clear, human-readable error and a clean console.
+- **Concepts explained:** A missing geocoding result is different from a failed HTTP request; an aborted request should not be surfaced as an error.
+- **TODO:** Implement and test these states in the search flow; defer save-list UI and extra weather fields until their task features.
+
+## 2026-12-13 — Distinguishing city-not-found errors
+
+- **Did:** Chose how the API layer will distinguish a missing city from other request failures.
+- **Options considered:** Use a dedicated `CityNotFoundError` class checked with `instanceof`, or attach an explicit error code and branch on it. Criteria: readability, extensibility, and testability.
+- **Decision & justification:** The student chose a dedicated `CityNotFoundError` because it is more understandable.
+- **Concepts explained:** A distinct error type lets UI code handle a missing city separately; `instanceof` distinguishes it from other failures, while checking the abort signal keeps cancellation out of user-facing errors.
+- **TODO:** Render loading, weather success, and error states in the UI; type and test API response parsing.

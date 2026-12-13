@@ -1,1 +1,12 @@
 export type Units = 'metric' | 'imperial';
+
+export type SubmittedSearch = {
+  city: string;
+  units: Units;
+};
+
+export interface WeatherData {
+  city: string;
+  temperature: number;
+  description: string;
+}
