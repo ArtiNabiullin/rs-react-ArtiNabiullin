@@ -11,3 +11,9 @@ export interface WeatherData {
   description: string;
   units: Units;
 }
+
+export interface WeatherDisplayProps {
+  weather: WeatherData | null;
+  isLoading: boolean;
+  errorPromise: string | null;
+}
