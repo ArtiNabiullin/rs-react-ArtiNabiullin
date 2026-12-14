@@ -91,6 +91,7 @@ describe('useSavedLocations (in-memory slice)', () => {
         code: 0,
         fetchedAt: new Date('2026-12-14T16:30:00.000Z').getTime(),
       },
+      status: 'success',
     });
   });
 
@@ -110,5 +111,90 @@ describe('useSavedLocations (in-memory slice)', () => {
 
     expect(result.current.locations).toHaveLength(1);
     expect(result.current.locations[0].name).toBe('Moscow');
+  });
+
+  describe('refetch lifecycle transitions (updateLocation)', () => {
+    it('sets status to loading while preserving existing cached weather', () => {
+      const { result } = renderHook(() => useSavedLocations());
+
+      act(() => {
+        result.current.addOrUpdateLocation(moscowMetric);
+      });
+
+      const initialWeather = result.current.locations[0].weather;
+
+      act(() => {
+        result.current.updateLocation('55.7558:37.6173', { status: 'loading' });
+      });
+
+      expect(result.current.locations[0].status).toBe('loading');
+      expect(result.current.locations[0].weather).toEqual(initialWeather);
+      expect(result.current.locations[0].error).toBeUndefined();
+    });
+
+    it('sets status to error, stores error message, and preserves cached weather', () => {
+      const { result } = renderHook(() => useSavedLocations());
+
+      act(() => {
+        result.current.addOrUpdateLocation(moscowMetric);
+        result.current.updateLocation('55.7558:37.6173', { status: 'loading' });
+      });
+
+      const initialWeather = result.current.locations[0].weather;
+
+      act(() => {
+        result.current.updateLocation('55.7558:37.6173', {
+          status: 'error',
+          error: 'Failed to refresh weather',
+        });
+      });
+
+      expect(result.current.locations[0]).toMatchObject({
+        status: 'error',
+        error: 'Failed to refresh weather',
+        weather: initialWeather,
+      });
+    });
+
+    it('sets status to success, updates weather/units/fetchedAt, and clears previous error', () => {
+      const { result } = renderHook(() => useSavedLocations());
+
+      act(() => {
+        result.current.addOrUpdateLocation(moscowMetric);
+        result.current.updateLocation('55.7558:37.6173', {
+          status: 'error',
+          error: 'Network error',
+        });
+      });
+
+      vi.setSystemTime(new Date('2026-12-14T18:00:00.000Z'));
+
+      act(() => {
+        result.current.updateLocation('55.7558:37.6173', {
+          status: 'success',
+          data: {
+            ...moscowMetric,
+            temperature: 50,
+            code: 61,
+            units: 'imperial',
+          },
+        });
+      });
+
+      expect(result.current.locations[0]).toEqual({
+        id: '55.7558:37.6173',
+        name: 'Moscow',
+        latitude: 55.7558,
+        longitude: 37.6173,
+        units: 'imperial',
+        weather: {
+          tempC: 10,
+          code: 61,
+          fetchedAt: new Date('2026-12-14T18:00:00.000Z').getTime(),
+        },
+        status: 'success',
+        error: undefined,
+      });
+    });
   });
 });

@@ -1,6 +1,6 @@
 import type { WeatherDisplayProps } from './types/types';
 
-export function WeatherDisplay({ weather, isLoading, errorPromise }: WeatherDisplayProps) {
+export function WeatherDisplay({ weather, isLoading, errorPromise, onSave }: WeatherDisplayProps) {
   return (
     <>
       {isLoading && <output>Loading weather...</output>}
@@ -13,6 +13,9 @@ export function WeatherDisplay({ weather, isLoading, errorPromise }: WeatherDisp
             Temperature: {weather.temperature} {weather.units === 'imperial' ? '°F' : '°C'}
           </div>
           <div>Description: {weather.description}</div>
+          <button type="button" onClick={() => onSave(weather)}>
+            Save
+          </button>
         </section>
       )}
     </>

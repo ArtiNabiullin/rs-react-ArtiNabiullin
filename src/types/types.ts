@@ -32,4 +32,5 @@ export interface WeatherDisplayProps {
   weather: WeatherData | null;
   isLoading: boolean;
   errorPromise: string | null;
+  onSave: (weather: WeatherData) => void;
 }

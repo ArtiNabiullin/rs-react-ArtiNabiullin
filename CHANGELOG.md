@@ -229,12 +229,12 @@
 
 ## 2026-12-14 — In-memory saved locations hook
 
-- **Did:** Implemented `useSavedLocations` with coordinate-derived IDs, coordinate-based add/update, Celsius cache conversion, and removal; added four hook tests.
+- **Did:** Implemented `useSavedLocations` with coordinate-derived IDs, coordinate-based add/update, Celsius cache conversion, removal, and a typed refetch lifecycle update; added tests for the transitions.
 - **Options considered:** Followed the earlier choice to test the collection in memory before adding persistence.
 - **Decision & justification:** The implementation follows the student's previously logged decisions for coordinate identity and in-memory collection operations.
 - **Concepts explained:** `SavedLocation.weather.fetchedAt` is a numeric timestamp per the task; `error` is optional, so absent error state need not be represented as `null`.
-- **TODO:** Updated the expectations to use numeric `fetchedAt` and omit absent `error`; the hook tests now pass (4/4) and `pnpm build` passes. Oxlint still reports max-lines warnings in several test files and the hook.
-- **TODO:** Add per-item refetch lifecycle and tests, then integrate `useLocalStorage`.
+- **TODO:** Initial add/remove/cache tests and lifecycle-transition tests pass (7/7); `pnpm build` passed before the item component was integrated. The success cache/timestamp mapping is computed before the state updater, keeping the updater pure.
+- **TODO:** Integrate the save action from the current/retained weather card; `addOrUpdateLocation` is currently unused, so build and lint fail. Full tests pass (23/23). Add item-component tests and later connect `useLocalStorage`; lint still reports max-lines warnings across test files, hook, item, and App.
 
 ## 2026-12-14 — Per-location refetch component
 
@@ -242,4 +242,19 @@
 - **Options considered:** Put one effect in each location row/component, or coordinate refetch jobs centrally in `useSavedLocations`. Criteria: per-item status independence, parallel refetch, removal during a request, and testability.
 - **Decision & justification:** The student chose a separate component/file for each saved location, saying «вынести в отдельный файл».
 - **Concepts explained:** A component instance can own an effect lifecycle for its individual location; cleanup runs when that item unmounts.
-- **TODO:** Decide how item-component fetch transitions update the collection's `status`, `weather`, and `error` fields.
+- **Decision & justification:** The student chose to have the item report transitions to `useSavedLocations`, explaining that the collection must remain the single source of truth for fixed `status`/`error` fields, keep state across rerenders/remounts, and enable separate hook/component tests.
+- **Concepts explained:** The parent collection can own persisted domain state while an item component owns the request effect; callbacks connect the two responsibilities.
+- **Decision & justification:** The student chose a component-local `requestId`/counter trigger, explaining that it prevents startup refetch from persisted `loading`, keeps status/data updates out of the effect dependencies, and makes repeated clicks/abort behavior testable.
+- **Concepts explained:** A local incrementing request token can trigger an effect independently of the persisted lifecycle status.
+- **Decision & justification:** The student chose one `onUpdate` callback with a patch for lifecycle changes, saying it is more convenient to maintain and test.
+- **Decision & justification:** The student refined the patch to a discriminated lifecycle update limited to `status`, `weather`, and `error`; refetch cannot alter ID, name, coordinates, or units. A success update carries raw `WeatherData` so the hook can reuse its cache mapping and preserve cached weather during loading/error.
+- **Concepts explained:** A discriminated union can encode allowed transitions and keep location identity immutable; cache conversion remains in the collection hook.
+- **TODO:** Implemented `SavedLocationItem` with a local refetch counter, coordinate-based request, abort cleanup, update/remove callbacks, and status display; `App` renders the saved-location list. Add focused item-component tests.
+
+## 2026-12-14 — Save action and remaining test scope
+
+- **Did:** Connected the weather display's Save button to `addOrUpdateLocation` in `App`; the saved list now has a user-facing add action.
+- **Options considered:** Add the proposed saved-item component tests now, or defer those additional tests to focus on persistence, styling, and deployment. Criteria: task coverage expectations versus the remaining time. Reading: `docs/README.md` → Testing strategy and `docs/TASK.md` → Feature 8.
+- **Decision & justification:** The student chose not to add these tests because they are short on time («не успеваю»).
+- **Concepts explained:** `useSavedLocations` currently stores items only in React state, so reloading starts with an empty list.
+- **TODO:** Implement required `useLocalStorage` persistence, complete styling, and deploy. Coverage thresholds remain unverified.

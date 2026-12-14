@@ -3,6 +3,8 @@ import SearchForm from './SearchForm';
 import { WeatherDisplay } from './WeatherDisplay';
 import { useWeather } from './hooks/useWeather';
 import type { Units, SubmittedSearch } from './types/types';
+import { useSavedLocations } from './hooks/useSavedLocations';
+import { SavedLocationItem } from './SavedLocationItem';
 
 export function App() {
   const [search, setSearch] = useState('');
@@ -37,6 +39,8 @@ export function App() {
     }
   };
 
+  const { locations, addOrUpdateLocation, updateLocation, removeLocation } = useSavedLocations();
+
   return (
     <main>
       <h1>Weather Dashboard</h1>
@@ -47,7 +51,27 @@ export function App() {
         onUnitsChange={handleUnitsChange}
         onSubmit={handleSubmit}
       />
-      <WeatherDisplay weather={weather} isLoading={isLoading} errorPromise={errorPromise} />
+      <WeatherDisplay
+        weather={weather}
+        isLoading={isLoading}
+        errorPromise={errorPromise}
+        onSave={addOrUpdateLocation}
+      />
+      {locations.length > 0 && (
+        <section aria-label="Saved locations">
+          <h2>Saved Locations</h2>
+          <ul>
+            {locations.map((location) => (
+              <SavedLocationItem
+                key={location.id}
+                location={location}
+                onUpdate={updateLocation}
+                onRemove={removeLocation}
+              />
+            ))}
+          </ul>
+        </section>
+      )}
     </main>
   );
 }

@@ -33,7 +33,7 @@ export async function fetchForecastByCoords(
   };
 }
 
-function getWeatherDescription(code: number): string {
+export function getWeatherDescription(code: number): string {
   const codes: Record<number, string> = {
     0: 'Clear sky',
     1: 'Mainly clear',
