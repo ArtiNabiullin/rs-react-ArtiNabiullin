@@ -8,6 +8,14 @@
 - **Concepts explained:** GitHub Pages использует собранную папку `dist` и относительный base-путь приложения.
 - **TODO:** После первого запуска workflow выбрать GitHub Actions как источник Pages в настройках репозитория.
 
+## 2026-12-14 — Restore coverage threshold
+
+- **Did:** Added focused RTL tests for cached saved items, metric and imperial formatting, loading/error states, remove and refetch behavior.
+- **Options considered:** Raise coverage thresholds, exclude component files, or add behavior tests for the currently uncovered saved-location component. The first two would weaken or bypass Feature 8 requirements; the selected option improves user-visible coverage.
+- **Decision & justification:** Add focused component tests for `SavedLocationItem` instead of lowering the coverage bar.
+- **Concepts explained:** Coverage checks real component branches and callback behavior, while the tests continue to assert rendered UI and mock external weather requests.
+- **TODO:** Run coverage, then confirm the CI coverage stage passes and the Pages deployment job executes.
+
 ## 2026-12-14 — Weather dashboard visual styling
 
 - **Did:** Added a responsive weather-dashboard visual layer using plain CSS, including the search panel, weather card, saved-location cards, loading/error states, and mobile layout.
