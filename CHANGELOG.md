@@ -216,5 +216,13 @@
 - **Options considered:** Test the network helper directly with a mocked `fetch`, rather than calling the real API.
 - **Decision & justification:** Followed the previously chosen Vitest fetch-mocking strategy; corrected URL search-param expectations to strings because URL query values are strings.
 - **Concepts explained:** `URLSearchParams.get()` returns a string (or `null`), and the mock response lets the request/mapping test run without network access.
-- **TODO:** Added tests for imperial unit mapping and non-OK HTTP responses. The targeted API tests pass (3/3), and `pnpm build` passes.
-- **TODO:** Test `fetchWeatherByCoords` composition, then continue `SavedLocation` integration.
+- **TODO:** Added tests for imperial unit mapping and non-OK HTTP responses; all three forecast-helper tests pass and `pnpm build` passes.
+- **TODO:** Verify `fetchWeatherByCoords` composition and continue `SavedLocation` integration.
+
+## 2026-12-14 — Coordinate weather API composition tests
+
+- **Did:** Added tests confirming `fetchWeatherByCoords` passes coordinates, units, and signal to the shared helper, assembles complete `WeatherData`, and propagates helper errors.
+- **Options considered:** Mock the shared forecast helper to isolate the coordinate wrapper contract from the HTTP request logic.
+- **Decision & justification:** Followed the chosen separation: the forecast helper's HTTP behavior is tested independently, while these tests cover composition.
+- **Concepts explained:** A wrapper test can verify argument forwarding and data assembly without making a network request.
+- **TODO:** Targeted tests pass (2/2) and `pnpm build` passes. Implement the in-memory `useSavedLocations` lifecycle and its tests.
