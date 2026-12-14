@@ -10,6 +10,8 @@ export interface WeatherData {
   temperature: number;
   description: string;
   units: Units;
+  latitude: number;
+  longitude: number;
 }
 
 export interface WeatherDisplayProps {

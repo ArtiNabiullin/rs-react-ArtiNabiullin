@@ -1,5 +1,5 @@
 import type { ChangeEvent, FormEvent } from 'react';
-import type { Units } from './types';
+import type { Units } from './types/types';
 
 interface SearchFormProps {
   search: string;

@@ -1,4 +1,4 @@
-import type { WeatherDisplayProps } from './types';
+import type { WeatherDisplayProps } from './types/types';
 
 export function WeatherDisplay({ weather, isLoading, errorPromise }: WeatherDisplayProps) {
   return (

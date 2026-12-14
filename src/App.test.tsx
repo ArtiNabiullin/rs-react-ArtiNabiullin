@@ -3,8 +3,8 @@ import { vi, describe, it, expect, afterEach } from 'vitest';
 import { App } from './App';
 import { fetchWeather } from './api/fetchWeather';
 import userEvent from '@testing-library/user-event';
-import type { WeatherData } from './types';
-import { CityNotFoundError } from './classes';
+import type { WeatherData } from './types/types';
+import { CityNotFoundError } from './types/classes';
 
 vi.mock('./api/fetchWeather', () => ({
   fetchWeather: vi.fn(),
@@ -39,6 +39,8 @@ describe('App rendering and initial state', () => {
       temperature: 15,
       description: 'cloudy',
       units: 'metric',
+      latitude: 55.7558,
+      longitude: 37.6173,
     });
 
     render(<App />);
@@ -68,6 +70,8 @@ describe('App search and units behavior', () => {
       temperature: 15,
       description: 'cloudy',
       units: 'metric',
+      latitude: 51.5074,
+      longitude: -0.1278,
     });
 
     render(<App />);
@@ -135,6 +139,8 @@ describe('Verifying that a promise resolves correctly', () => {
       temperature: 20,
       description: 'Clear sky',
       units: 'metric',
+      latitude: 51.5074,
+      longitude: -0.1278,
     });
 
     await waitFor(() => {
@@ -201,6 +207,8 @@ describe('Verifying that a promise resolves correctly', () => {
         temperature: 15,
         description: 'cloudy',
         units: 'metric',
+        latitude: 51.5074,
+        longitude: -0.1278,
       })
       .mockImplementationOnce(
         () =>
@@ -275,6 +283,8 @@ describe('Verifying that a promise resolves correctly', () => {
       temperature: 22,
       description: 'sunny',
       units: 'metric',
+      latitude: 48.8566,
+      longitude: 2.3522,
     });
 
     expect(await screen.findByText(/Paris/iu)).toBeInTheDocument();
@@ -285,6 +295,8 @@ describe('Verifying that a promise resolves correctly', () => {
       temperature: 10,
       description: 'rainy',
       units: 'metric',
+      latitude: 51.5074,
+      longitude: -0.1278,
     });
 
     await waitFor(() => {

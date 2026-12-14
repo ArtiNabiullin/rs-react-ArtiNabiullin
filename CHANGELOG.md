@@ -151,3 +151,11 @@
 - **Decision & justification:** The student chose adding `units` to `WeatherData` because «Так будет более удобно».
 - **Concepts explained:** A retained result needs to keep the units under which its temperature was fetched, independently of the current form selection.
 - **TODO:** Update `WeatherData`, return the request units from `fetchWeather`, and render the card's unit label from `weather.units`.
+
+## 2026-12-14 — Weather result coordinates
+
+- **Did:** Chose how to make geocoded coordinates available to the saved-locations feature.
+- **Options considered:** Add latitude/longitude to `WeatherData`, or return separate `location` and `weather` objects. Criteria: data-model clarity, saved-location refetch requirements, and testability. Reading: `docs/TASK.md` → Feature 4 and `src/types.ts`.
+- **Decision & justification:** The student chose adding coordinates to `WeatherData`, saying «Более удобно и правильно».
+- **Concepts explained:** Saved locations require geographic coordinates in addition to the display name and current weather.
+- **TODO:** Add typed latitude/longitude to `WeatherData`, return them from the geocoding result, and update mocked `WeatherData` fixtures in tests.

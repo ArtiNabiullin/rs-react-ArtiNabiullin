@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import type { SubmittedSearch, WeatherData } from '../types';
+import type { SubmittedSearch, WeatherData } from '../types/types';
 import { fetchWeather } from '../api/fetchWeather';
-import { CityNotFoundError } from '../classes';
+import { CityNotFoundError } from '../types/classes';
 
 export function useWeather(submittedSearch: SubmittedSearch | null) {
   const [weather, setWeather] = useState<WeatherData | null>(null);

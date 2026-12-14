@@ -2,7 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from 'react';
 import SearchForm from './SearchForm';
 import { WeatherDisplay } from './WeatherDisplay';
 import { useWeather } from './hooks/useWeather';
-import type { Units, SubmittedSearch } from './types';
+import type { Units, SubmittedSearch } from './types/types';
 
 export function App() {
   const [search, setSearch] = useState('');

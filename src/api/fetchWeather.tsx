@@ -1,5 +1,5 @@
-import type { Units, WeatherData } from '../types';
-import { CityNotFoundError } from '../classes';
+import type { Units, WeatherData } from '../types/types';
+import { CityNotFoundError } from '../types/classes';
 
 export async function fetchWeather(
   city: string,
@@ -43,6 +43,8 @@ export async function fetchWeather(
     temperature: weatherData.current.temperature_2m,
     description: getWeatherDescription(weatherData.current.weather_code),
     units,
+    latitude,
+    longitude,
   };
 }
 
