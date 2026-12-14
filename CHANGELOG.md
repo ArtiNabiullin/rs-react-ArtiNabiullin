@@ -226,3 +226,20 @@
 - **Decision & justification:** Followed the chosen separation: the forecast helper's HTTP behavior is tested independently, while these tests cover composition.
 - **Concepts explained:** A wrapper test can verify argument forwarding and data assembly without making a network request.
 - **TODO:** Targeted tests pass (2/2) and `pnpm build` passes. Implement the in-memory `useSavedLocations` lifecycle and its tests.
+
+## 2026-12-14 — In-memory saved locations hook
+
+- **Did:** Implemented `useSavedLocations` with coordinate-derived IDs, coordinate-based add/update, Celsius cache conversion, and removal; added four hook tests.
+- **Options considered:** Followed the earlier choice to test the collection in memory before adding persistence.
+- **Decision & justification:** The implementation follows the student's previously logged decisions for coordinate identity and in-memory collection operations.
+- **Concepts explained:** `SavedLocation.weather.fetchedAt` is a numeric timestamp per the task; `error` is optional, so absent error state need not be represented as `null`.
+- **TODO:** Updated the expectations to use numeric `fetchedAt` and omit absent `error`; the hook tests now pass (4/4) and `pnpm build` passes. Oxlint still reports max-lines warnings in several test files and the hook.
+- **TODO:** Add per-item refetch lifecycle and tests, then integrate `useLocalStorage`.
+
+## 2026-12-14 — Per-location refetch component
+
+- **Did:** Chose to place each saved location's refetch effect in a separate item component.
+- **Options considered:** Put one effect in each location row/component, or coordinate refetch jobs centrally in `useSavedLocations`. Criteria: per-item status independence, parallel refetch, removal during a request, and testability.
+- **Decision & justification:** The student chose a separate component/file for each saved location, saying «вынести в отдельный файл».
+- **Concepts explained:** A component instance can own an effect lifecycle for its individual location; cleanup runs when that item unmounts.
+- **TODO:** Decide how item-component fetch transitions update the collection's `status`, `weather`, and `error` fields.
