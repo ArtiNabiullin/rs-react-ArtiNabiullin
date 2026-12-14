@@ -1,5 +1,13 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-14 — Weather dashboard visual styling
+
+- **Did:** Added a responsive weather-dashboard visual layer using plain CSS, including the search panel, weather card, saved-location cards, loading/error states, and mobile layout.
+- **Options considered:** The student requested a polished weather-site style. Kept the existing component structure and logic unchanged; used only CSS plus the stylesheet import and page theme metadata.
+- **Decision & justification:** Студент попросил оформить проект красиво в стиле сайтов с погодой, поэтому применён современный голубой glass-style интерфейс с адаптивной раскладкой.
+- **Concepts explained:** CSS can define the complete presentation without changing React state, event handlers, or weather fetching behavior.
+- **TODO:** Проверьте deployed live site after deployment is configured; current repository CI does not publish Pages or another hosting target.
+
 ## 2026-12-10 — Initial implementation slice
 
 - **Did:** Planned the first implementation slice and left the starter source unchanged.
