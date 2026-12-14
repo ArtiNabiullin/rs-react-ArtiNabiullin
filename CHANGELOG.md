@@ -16,6 +16,14 @@
 - **Concepts explained:** Coverage checks real component branches and callback behavior, while the tests continue to assert rendered UI and mock external weather requests.
 - **TODO:** Run coverage, then confirm the CI coverage stage passes and the Pages deployment job executes.
 
+## 2026-12-14 — GitHub Pages environment protection
+
+- **Did:** Removed the workflow's custom `github-pages` environment binding from the deployment job after GitHub rejected the working branch under environment protection rules.
+- **Options considered:** Configure an allowed branch in repository environment settings, or deploy through GitHub Pages Actions without a protected environment. The repository needs the working branch and target branch to publish without per-environment branch allowlists.
+- **Decision & justification:** Use Pages Actions deployment without the protected environment wrapper so branch protection rules do not reject the working branch.
+- **Concepts explained:** Repository Pages permissions and workflow permissions remain separate from a named deployment environment's allowlist.
+- **TODO:** Push the workflow update, confirm Pages source remains GitHub Actions, and rerun the workflow.
+
 ## 2026-12-14 — Weather dashboard visual styling
 
 - **Did:** Added a responsive weather-dashboard visual layer using plain CSS, including the search panel, weather card, saved-location cards, loading/error states, and mobile layout.

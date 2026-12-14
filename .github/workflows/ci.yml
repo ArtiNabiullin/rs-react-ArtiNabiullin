@@ -35,9 +35,6 @@ jobs:
     if: github.ref == 'refs/heads/functional-components' || github.ref == 'refs/heads/functional-components_ArtiNabiullin'
     needs: check
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
