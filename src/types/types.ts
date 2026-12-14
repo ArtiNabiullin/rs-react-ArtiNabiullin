@@ -5,6 +5,19 @@ export type SubmittedSearch = {
   units: Units;
 };
 
+type Status = 'idle' | 'loading' | 'success' | 'error';
+
+export interface SavedLocation {
+  id: string;
+  name: string;
+  latitude: number;
+  longitude: number;
+  units: Units;
+  weather?: { tempC: number; code: number; fetchedAt: number };
+  status: Status;
+  error?: string;
+}
+
 export interface WeatherData {
   city: string;
   temperature: number;
@@ -12,6 +25,7 @@ export interface WeatherData {
   units: Units;
   latitude: number;
   longitude: number;
+  code: number;
 }
 
 export interface WeatherDisplayProps {

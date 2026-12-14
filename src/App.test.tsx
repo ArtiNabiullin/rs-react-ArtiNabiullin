@@ -41,6 +41,7 @@ describe('App rendering and initial state', () => {
       units: 'metric',
       latitude: 55.7558,
       longitude: 37.6173,
+      code: 3,
     });
 
     render(<App />);
@@ -72,6 +73,7 @@ describe('App search and units behavior', () => {
       units: 'metric',
       latitude: 51.5074,
       longitude: -0.1278,
+      code: 0,
     });
 
     render(<App />);
@@ -141,6 +143,7 @@ describe('Verifying that a promise resolves correctly', () => {
       units: 'metric',
       latitude: 51.5074,
       longitude: -0.1278,
+      code: 0,
     });
 
     await waitFor(() => {
@@ -209,6 +212,7 @@ describe('Verifying that a promise resolves correctly', () => {
         units: 'metric',
         latitude: 51.5074,
         longitude: -0.1278,
+        code: 0,
       })
       .mockImplementationOnce(
         () =>
@@ -285,6 +289,7 @@ describe('Verifying that a promise resolves correctly', () => {
       units: 'metric',
       latitude: 48.8566,
       longitude: 2.3522,
+      code: 5,
     });
 
     expect(await screen.findByText(/Paris/iu)).toBeInTheDocument();
@@ -297,6 +302,7 @@ describe('Verifying that a promise resolves correctly', () => {
       units: 'metric',
       latitude: 51.5074,
       longitude: -0.1278,
+      code: 0,
     });
 
     await waitFor(() => {

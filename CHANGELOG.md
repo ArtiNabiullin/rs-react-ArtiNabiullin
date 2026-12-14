@@ -154,8 +154,67 @@
 
 ## 2026-12-14 — Weather result coordinates
 
-- **Did:** Chose how to make geocoded coordinates available to the saved-locations feature.
+- **Did:** Chose to add coordinates to `WeatherData`, then added typed latitude/longitude, returned them from the geocoding result, and updated mock fixtures.
 - **Options considered:** Add latitude/longitude to `WeatherData`, or return separate `location` and `weather` objects. Criteria: data-model clarity, saved-location refetch requirements, and testability. Reading: `docs/TASK.md` → Feature 4 and `src/types.ts`.
 - **Decision & justification:** The student chose adding coordinates to `WeatherData`, saying «Более удобно и правильно».
 - **Concepts explained:** Saved locations require geographic coordinates in addition to the display name and current weather.
-- **TODO:** Add typed latitude/longitude to `WeatherData`, return them from the geocoding result, and update mocked `WeatherData` fixtures in tests.
+- **TODO:** `pnpm build` and `pnpm test` passed (11 tests). Next, plan saved-location add/remove/refetch behavior and persistence.
+
+## 2026-12-14 — Duplicate saved locations
+
+- **Did:** Chose the behavior when saving a location that is already present.
+- **Options considered:** Ignore a duplicate, allow duplicates, or update the existing record. The student chose identity by latitude/longitude coordinates rather than city name.
+- **Decision & justification:** The student chose updating the existing coordinate-matched record, so a repeated search or units change does not create another saved item; the record receives current weather and units. Different coordinates remain separate locations.
+- **Concepts explained:** City names can be ambiguous across countries; coordinates provide the chosen identity key, while each saved result retains its own units.
+- **TODO:** Decide when the save action is available while an older result remains visible during a new search or error; then implement list state and operations.
+
+## 2026-12-14 — Save action freshness
+
+- **Did:** Chose when the user can add the visible weather result to saved locations.
+- **Options considered:** Permit saving any visible card, including a card marked as previous during loading/error, or allow saving only the latest successful result. Criteria: which result the user intends to save, clarity about stale data, and test coverage.
+- **Decision & justification:** The student clarified that a visibly marked previous card may also be saved; their earlier explanation noted that coordinate identity prevents city-name collisions and that stale weather can be retained for the same point.
+- **Concepts explained:** A retained card can remain visible during a new request and may be saved if its previous status is clearly communicated.
+- **TODO:** Decide whether saved collection state/update logic stays in `App` or is extracted into a dedicated hook; implement after the choice is logged.
+
+## 2026-12-14 — Saved-location logic boundary
+
+- **Did:** Chose where the collection operations will live.
+- **Options considered:** Keep collection state/handlers in `App`, or extract them into `useSavedLocations`, separate from the required `useLocalStorage`. Criteria: reuse across components, isolated testing, and separation from persistence concerns. Reading: `docs/hooks.md` → Custom Hooks and `docs/TASK.md` → Features 4–5.
+- **Decision & justification:** The student chose `useSavedLocations` to isolate coordinate-based deduplication, removal, and targeted updates for `renderHook` tests, while `useLocalStorage` remains responsible only for synchronizing a value with storage.
+- **Concepts explained:** Domain collection operations and persistence are distinct responsibilities and can be tested independently.
+- **Decision & justification:** The student chose to build and test the collection in memory first, then connect `useLocalStorage`, to avoid unnecessary rework.
+- **TODO:** Define `SavedLocation` exactly as specified and sketch the `useSavedLocations` return API before implementing its operations.
+
+## 2026-12-14 — Refetching saved locations by coordinates
+
+- **Did:** Chose how an individual saved location will be refetched.
+- **Options considered:** Add a forecast request using saved latitude/longitude, or search by city name again and geocode before fetching. Criteria: location precision, number of network steps, and code reuse. Reading: `docs/TASK.md` → Features 4 and 6; Open-Meteo Forecast API documentation.
+- **Decision & justification:** The student chose a `fetchWeatherByCoords` path because it is «более корректно».
+- **Concepts explained:** A saved location already has coordinates, so a coordinate-based refetch can target that stored point directly.
+- **Decision & justification:** The student chose a deterministic ID derived from coordinates, citing uniqueness for nearby points, stable IDs on repeat search/update, and testability. The ID must not round coordinates in a way that merges distinct locations.
+- **TODO:** Implement the typed coordinate-weather API and in-memory collection hook; test coordinate-based upsert, removal, and per-item refetch lifecycle.
+
+## 2026-12-14 — Shared forecast request helper
+
+- **Did:** Extracted shared forecast fetching/response mapping into `fetchForecastByCoords`; both city search and `fetchWeatherByCoords` use it.
+- **Options considered:** Use a common helper after obtaining coordinates, or duplicate forecast request logic in each API function. Criteria: clarity of each flow, repeated code, and consistency of behavior.
+- **Decision & justification:** Declined — the student selected a common forecast helper but gave no justification. Justification still owed.
+- **Concepts explained:** The city-search path geocodes first; the saved-location path already has coordinates. Both can then use the same forecast request and response mapping.
+- **TODO:** `pnpm build` and `pnpm test` passed (11 tests). Add the returned WMO `code` to the `WeatherData` type and test the coordinate helper/API paths.
+
+## 2026-12-14 — Helper extraction order
+
+- **Did:** Chose the order for extracting the shared forecast helper.
+- **Options considered:** Extract the helper immediately and route both flows through it, or first settle all three function signatures and then implement. Criteria: understanding of the contracts and avoiding rework in arguments/types.
+- **Decision & justification:** Declined — the student chose immediate extraction but did not provide a justification. Justification still owed.
+- **Concepts explained:** The helper owns the common coordinate-based forecast request; the public functions add the city/location context.
+- **TODO:** Implemented `fetchForecastByCoords` and connected it to both API paths; build and tests pass. Confirm the full `WeatherData` contract before starting the collection hook.
+
+## 2026-12-14 — Coordinate forecast API test
+
+- **Did:** Added a Vitest test for the forecast helper's metric URL, AbortSignal forwarding, and mapping of temperature, WMO code, and description from a mocked response.
+- **Options considered:** Test the network helper directly with a mocked `fetch`, rather than calling the real API.
+- **Decision & justification:** Followed the previously chosen Vitest fetch-mocking strategy; corrected URL search-param expectations to strings because URL query values are strings.
+- **Concepts explained:** `URLSearchParams.get()` returns a string (or `null`), and the mock response lets the request/mapping test run without network access.
+- **TODO:** Added tests for imperial unit mapping and non-OK HTTP responses. The targeted API tests pass (3/3), and `pnpm build` passes.
+- **TODO:** Test `fetchWeatherByCoords` composition, then continue `SavedLocation` integration.
