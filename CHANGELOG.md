@@ -258,3 +258,27 @@
 - **Decision & justification:** The student chose not to add these tests because they are short on time («не успеваю»).
 - **Concepts explained:** `useSavedLocations` currently stores items only in React state, so reloading starts with an empty list.
 - **TODO:** Implement required `useLocalStorage` persistence, complete styling, and deploy. Coverage thresholds remain unverified.
+
+## 2026-12-14 — Local-storage hook boundary
+
+- **Did:** Chose the responsibility boundary for persistence before implementation.
+- **Options considered:** A generic `useLocalStorage<T>` that provides storage-backed state and is consumed by `useSavedLocations`, or a specialized hook that combines persistence with the saved-location collection. Criteria: reuse, separation of storage from collection operations, and independent testability. Reading: `docs/hooks.md` → Custom Hooks and `docs/TASK.md` → Feature 5.
+- **Decision & justification:** The student chose a generic hook, explaining «разделение storage и операций со списком».
+- **Concepts explained:** The storage hook can own serialization/persistence while the existing collection hook continues to own add/update/remove behavior.
+- **TODO:** The student will implement the generic hook and connect it to `useSavedLocations`; review its initialization, persistence, and invalid-storage behavior.
+
+## 2026-12-14 — Restoring an interrupted refetch
+
+- **Did:** Chose how to restore a saved location whose persisted status is `loading`.
+- **Options considered:** Reset the status to `idle` and wait for an explicit Refresh, or automatically refetch on app load. Criteria: behavior after an interrupted request and whether startup network requests are desired. Reading: `docs/TASK.md` → Features 4–6 and `docs/hooks.md` → Basic Hooks (`useEffect`).
+- **Decision & justification:** Declined — chose to reset to `idle`, but did not provide a reason. Justification still owed.
+- **Concepts explained:** Persisting `loading` without restarting the request can leave an item stuck in that state after reload.
+- **TODO:** Normalize restored `loading` entries to `idle` when implementing persistence.
+
+## 2026-12-14 — Persistence hook implemented
+
+- **Did:** Added generic `useLocalStorage<T>` and connected it to `useSavedLocations`; saved entries are normalized and restored `loading` statuses become `idle`.
+- **Options considered:** Followed the logged choice to keep storage serialization/persistence separate from saved-location collection operations.
+- **Decision & justification:** Implemented the student's choice of a generic storage hook consumed by `useSavedLocations`.
+- **Concepts explained:** JSON data needs runtime validation; React state updater functions should stay pure, with persistence handled outside the updater.
+- **TODO:** Existing tests pass (23/23), `pnpm build` passes, and `pnpm lint` exits successfully with warnings. No focused persistence tests were added. Review silent storage-error handling, move the storage side effect out of the state updater, and strengthen saved-location validation before styling and deployment.
