@@ -1,5 +1,13 @@
 # Decision log — Weather Dashboard (Task 1)
 
+## 2026-12-14 — GitHub Pages deployment
+
+- **Did:** Настроил сборку и публикацию проекта на GitHub Pages при обновлении рабочей ветки и ветки функциональных компонентов.
+- **Options considered:** Ручная загрузка собранной папки или автоматическая публикация через GitHub Actions. Для текущего репозитория выбран автоматический workflow.
+- **Decision & justification:** Настроить GitHub Actions-публикацию с базовым Vite-путём, соответствующим адресу репозитория.
+- **Concepts explained:** GitHub Pages использует собранную папку `dist` и относительный base-путь приложения.
+- **TODO:** После первого запуска workflow выбрать GitHub Actions как источник Pages в настройках репозитория.
+
 ## 2026-12-14 — Weather dashboard visual styling
 
 - **Did:** Added a responsive weather-dashboard visual layer using plain CSS, including the search panel, weather card, saved-location cards, loading/error states, and mobile layout.
