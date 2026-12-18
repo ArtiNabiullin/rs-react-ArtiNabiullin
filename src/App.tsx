@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router';
 import { DashboardLayout } from './DashboardLayout';
+import { NotFoundPage } from './NotFoundPage';
 
 /**
  * Placeholder starting point.
@@ -16,7 +17,7 @@ export function App() {
         <Route element={<DashboardLayout />}>
           <Route path="characters" element={<div>Characters:</div>} />
           <Route path="about" element={<div>About:</div>} />
-          <Route path="*" element={<div>Error:</div>} />
+          <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </BrowserRouter>

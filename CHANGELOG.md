@@ -79,3 +79,11 @@
 - **Decision & justification:** Keep the character details in a side panel beside the catalog — confirmed by the student after reviewing the requirement.
 - **Concepts explained:** The layout Outlet switches between catalog/About/404; the catalog's own Outlet is the slot for the selected character detail. A loading message and an API error message are different from a 404 for an unknown address.
 - **TODO:** Start implementing the router skeleton, then build the search flow first.
+
+## 2026-12-18 — Catalog API choice
+
+- **Did:** Recorded the selected API for the catalog; implementation has not started.
+- **Options considered:** Use the suggested Rick & Morty API or another free paginated API; criteria included documentation, API key requirements, pagination, and search support. Reading: docs/TASK.md — suggested API.
+- **Decision & justification:** Use Rick & Morty API — "Указан как рекомендуемый в таске".
+- **Concepts explained:** The API is the source of character data that the catalog will request and display.
+- **TODO:** Complete the 404 route, then implement the catalog loading state and first page of character data.
