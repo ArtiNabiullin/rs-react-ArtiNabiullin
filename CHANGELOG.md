@@ -87,3 +87,27 @@
 - **Decision & justification:** Use Rick & Morty API — "Указан как рекомендуемый в таске".
 - **Concepts explained:** The API is the source of character data that the catalog will request and display.
 - **TODO:** Complete the 404 route, then implement the catalog loading state and first page of character data.
+
+## 2026-12-18 — Catalog data hook
+
+- **Did:** Chose to keep character fetching and its loading/error state in a separate `useCharacters` hook; implementation has not started.
+- **Options considered:** Keep request and state in the catalog page, or move them into a custom hook; criteria included keeping display code readable and separating responsibilities. Reading: React Hooks theory and docs/TASK.md — suggested API.
+- **Decision & justification:** Use a separate `useCharacters` hook — "Для декомпозиции функции и без свалки всей логики и отрисовки в один файл".
+- **Concepts explained:** A custom hook can group reusable stateful logic; the page component can use its returned data to render the UI.
+- **TODO:** Decide the character fields needed for each card, then implement the typed hook and loading/error states.
+
+## 2026-12-18 — Character card fields
+
+- **Did:** Selected the character fields to show on each catalog card.
+- **Options considered:** Use only name and image, or also include species and character status; criteria included usefulness for identifying a character without cluttering the list. Reading: Rick & Morty API fields linked from docs/TASK.md.
+- **Decision & justification:** Show name, image, species, and status — "самые полезные поля - глянул остальные они не так важны".
+- **Concepts explained:** The API returns more data than the UI needs; the app can model and display only the fields used for this view.
+- **TODO:** Define the TypeScript character type and implement the hook plus loading/error states.
+
+## 2026-12-18 — API request helper
+
+- **Did:** Added `getData(page, search)` to build the Rick & Morty API URL, fetch the response, check `response.ok`, and return the parsed payload. `pnpm build` passed.
+- **Options considered:** Call `fetch` inside the hook's effect, or call a separate API function from the hook; criteria included separating network code from React state and keeping responsibilities clear.
+- **Decision & justification:** Use a separate API function — the student expects this to prevent repeated requests.
+- **Concepts explained:** A separate function separates network code but does not itself prevent repeated requests; `useEffect` dependencies control when the request starts, while cleanup/abort can handle an outdated in-flight request. Query parameters follow `?` in the URL.
+- **TODO:** Implement the hook's effect and loading/error states, then connect it to the catalog page.
