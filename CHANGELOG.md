@@ -1,1 +1,81 @@
 # Decision log — Character Catalog (Task 2)
+
+## 2026-12-17 — Router choice
+
+- **Did:** Presented the router options and recorded the student's choice; no implementation code was changed.
+- **Options considered:** React Router or TanStack Router; criteria included nested layouts, params/search params, data-loading API, learning cost, and compatibility with the project stack. Reading: docs/router.md — Getting Started and API Reference.
+- **Decision & justification:** React Router — "Более хорош и поезен для новичка".
+- **Concepts explained:** The router decision is separate from the route/data implementation and is logged before coding.
+- **TODO:** Choose React Router declarative or data mode, then define the URL schema.
+
+## 2026-12-17 — React Router mode
+
+- **Did:** Recorded the student's React Router mode choice; no implementation code was changed.
+- **Options considered:** Declarative mode or data mode; criteria included where loading/error handling lives, testability, and app complexity. Reading: docs/router.md — Getting Started and data-router links.
+- **Decision & justification:** Declarative mode — "Часто в источниках указано что он лучший для начального освоения Реакт роутера".
+- **Concepts explained:** Declarative mode keeps route configuration and navigation in the React component model, while data mode centralizes loaders/actions around a browser router.
+- **TODO:** Define the URL schema for page, search, and selected detail.
+
+## 2026-12-17 — URL state schema
+
+- **Did:** Recorded the student's URL state schema choice; no implementation code was changed.
+- **Options considered:** All catalog state in query parameters, or page/search in query parameters with selected detail in a route parameter; criteria included shareable URLs, back/forward behavior, nested route structure, and synchronization. Reading: docs/router.md — Basic Routing (URL values) and Hooks (useSearchParams, useParams).
+- **Decision & justification:** Page/search in query parameters and detail in a route parameter — "проще и чище".
+- **Concepts explained:** useSearchParams can synchronize page/search, while useParams can read the selected character ID from the nested detail route.
+- **TODO:** Choose unit-test strategy and E2E scope/structure.
+
+## 2026-12-17 — Unit test approach
+
+- **Did:** Recorded the student's choice to test components separately; no implementation code was changed.
+- **Options considered:** Test components separately with mocked API data, test routes together through a memory router, or combine both approaches. Criteria included ease of understanding/debugging and whether route interactions are covered. Reading: docs/README.md — Vitest and React Testing Library links.
+- **Decision & justification:** Test components separately — the student expects this to make tests easier to read and debug.
+- **Concepts explained:** Mock API data lets tests run predictably without depending on the real network.
+- **TODO:** Choose which visible user journeys to cover with Playwright and how to organize those tests.
+
+## 2026-12-17 — Playwright test plan
+
+- **Did:** Recorded the selected E2E scenario and test organization; no implementation code was changed.
+- **Options considered:** Cover pagination, opening/closing a character detail, search, and 404; write each test inline or use a shared page-object helper. Criteria included assignment coverage and ease of reading/changing tests. Reading: docs/README.md — Playwright link.
+- **Decision & justification:** Selected search as the E2E scenario and inline test steps — "отдельно проверять будет проще".
+- **Concepts explained:** E2E tests check the app through visible user actions in a browser.
+- **TODO:** Confirm E2E scope: the assignment also requires pagination, opening/closing detail, and 404 scenarios.
+
+## 2026-12-17 — Playwright scope confirmed
+
+- **Did:** Updated the E2E plan to include all four required user journeys; the student wants to begin by implementing the search flow.
+- **Options considered:** Choose among pagination, detail open/close, search, and 404 scenarios; prioritize one first or work on all together. Criteria included the required assignment coverage and a manageable implementation order. Reading: docs/README.md — Playwright link.
+- **Decision & justification:** Include all four scenarios and start with search — "реализуем все но начнем с поиска".
+- **Concepts explained:** E2E coverage can be built incrementally: add one user journey, then extend the suite.
+- **TODO:** Sketch the component/route structure before implementation; test steps will be written inline.
+
+## 2026-12-17 — Initial route and layout sketch
+
+- **Did:** Recorded the student's draft: shared header navigation, a catalog with 10 cards per page, About, 404, and a character detail view.
+- **Options considered:** Show detail as a modal over the catalog or as a panel beside it; criteria included the requirement to keep the catalog beside the detail and render the detail through a nested Outlet. Reading: docs/router.md — Navigation and Outlet.
+- **Decision & justification:** Show detail as a panel beside the catalog — "так указано в задании".
+- **Concepts explained:** A nested detail route can render inside the catalog layout while the catalog remains visible.
+- **TODO:** Confirm the search behavior in the URL and finish the route/component sketch before coding.
+
+## 2026-12-17 — Search interaction
+
+- **Did:** Recorded that search will run after the user presses a button.
+- **Options considered:** Update results while typing or after pressing a Search button; criteria included clarity and ease of use. Reading: docs/router.md — Hooks (`useSearchParams`).
+- **Decision & justification:** Search on button click — "более понятный и удобный для пользователя".
+- **Concepts explained:** A new search value updates the URL, resets the page number to 1, and refreshes the visible results.
+- **TODO:** Choose the exact catalog and nested detail URL paths, then finalize the route sketch.
+
+## 2026-12-17 — Catalog URL paths
+
+- **Did:** Recorded the catalog and character-detail URL paths.
+- **Options considered:** Place the catalog at `/` with detail at `/character/:id`, or place it at `/characters` with detail at `/characters/:id`; criteria included clarity and convenient direct access. Reading: docs/router.md — Navigation and Outlet / Hooks.
+- **Decision & justification:** Use `/characters` and `/characters/:id` — "более понятный".
+- **Concepts explained:** The `:id` portion is a route parameter that identifies which character detail to show.
+- **TODO:** Finalize where the shared layout Outlet and catalog's detail Outlet belong, then start implementation.
+
+## 2026-12-17 — Route structure planned
+
+- **Did:** Finalized the student's route/layout plan before coding.
+- **Options considered:** Use a shared layout Outlet for top-level pages and a nested Outlet in the catalog for character details; the detail could be a modal or a side panel. Criteria included the required nested layout, keeping the list visible, and the task's master-detail requirement. Reading: docs/router.md — Navigation and Outlet.
+- **Decision & justification:** Keep the character details in a side panel beside the catalog — confirmed by the student after reviewing the requirement.
+- **Concepts explained:** The layout Outlet switches between catalog/About/404; the catalog's own Outlet is the slot for the selected character detail. A loading message and an API error message are different from a 404 for an unknown address.
+- **TODO:** Start implementing the router skeleton, then build the search flow first.
