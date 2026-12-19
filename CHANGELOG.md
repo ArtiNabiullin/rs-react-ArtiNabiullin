@@ -151,3 +151,51 @@
 - **Decision & justification:** Separate `SearchForm` and keep its draft locally — "понятнее и легче поддерживать"; "Чёткое разделение ответственности".
 - **Concepts explained:** Submitting the form updates URL query parameters, which changes the hook inputs and triggers a new fetch. `preventDefault()` prevents a browser page reload.
 - **TODO:** Manually verify that submitting a search updates results and URL; check how the input behaves when navigating Back/Forward.
+
+## 2026-12-19 — Catalog page size
+
+- **Did:** Chose to display all 20 characters returned by each Rick & Morty API page.
+- **Options considered:** Display all 20 API results per URL page, or split each API page into two UI pages of 10 characters; criteria included keeping the URL page number directly aligned with the API page and avoiding extra page-index mapping.
+- **Decision & justification:** Display all 20 results — "удобнее".
+- **Concepts explained:** The API's `info.pages` describes its own page count; using its page number directly keeps the URL and API request aligned.
+- **TODO:** Choose the visible pagination controls, then connect them to the URL `page` parameter.
+
+## 2026-12-19 — Rate-limit recovery
+
+- **Did:** Chose to show an error on HTTP 429 and let the user retry manually; implementation has not started.
+- **Options considered:** Show a message and wait for a user-triggered retry, or automatically retry once after the server's `Retry-After` delay if provided.
+- **Decision & justification:** Declined by student — chose a manual retry button but provided no reason. Justification still owed.
+- **Concepts explained:** HTTP 429 means too many requests; the API helper must preserve enough response information to identify this status rather than replacing every failure with a generic error.
+- **TODO:** Choose the pagination controls and decide how manual retry will trigger the hook's request again.
+
+## 2026-12-19 — Pagination controls
+
+- **Did:** Added previous/next controls that update the URL `page` parameter while preserving other query values; disabled them during loading and at the page boundaries. `pnpm build` passed.
+- **Options considered:** Previous/next buttons, numbered pages, or both; criteria included ease of use, implementation scope, and how the controls behave at the first/last page. Reading: docs/TASK.md — URL-synced pagination.
+- **Decision & justification:** Use previous/next buttons — "удобнее дл учебы".
+- **Concepts explained:** The current page comes from the URL; `info.pages` provides the total, so buttons can be disabled at the boundaries and while a request is loading. Updating a copied `URLSearchParams` keeps the search query intact.
+- **TODO:** Manually verify pagination and search preservation; then handle HTTP 429 with a visible message and user-triggered retry.
+
+## 2026-12-19 — Keeping page handlers local
+
+- **Did:** Chose to leave page/search URL handlers inside `CharactersPage`; no code change was made.
+- **Options considered:** Keep handlers on the page, extract pure query-parameter helpers, or move URL state/actions into a custom hook; criteria included readability, reuse, and ease of tracing URL changes.
+- **Decision & justification:** Keep handlers as they are for now and revisit extraction later — "оставим как есть может позже подумаю как вынести".
+- **Concepts explained:** A custom hook can call `useSearchParams`; a plain utility function cannot call React hooks and must receive values as arguments.
+- **TODO:** Design and implement user-triggered retry for HTTP 429.
+
+## 2026-12-19 — Retry trigger
+
+- **Did:** Chose to trigger a manual retry by changing a retry counter observed by the hook's effect; implementation has not started.
+- **Options considered:** Return a direct `retry` function that starts the request, or increment a retry counter so the existing effect runs again; criteria included keeping one request flow and ease of tracing.
+- **Decision & justification:** Use a retry counter with `useEffect` — "полезнее в практике".
+- **Concepts explained:** Adding the retry counter to effect dependencies makes a user-triggered counter change run the same request logic again.
+- **TODO:** Decide how the API helper communicates HTTP status to the hook, then implement the 429 message and retry button.
+
+## 2026-12-19 — API error result shape
+
+- **Did:** Chose for the API helper to return a result object that represents either data or an error; implementation has not started.
+- **Options considered:** Throw a custom error carrying an HTTP status, or return a typed result object containing either successful data or error/status information.
+- **Decision & justification:** Declined — chose a result object but gave no reason. Justification still owed.
+- **Concepts explained:** A result can be modeled as a discriminated union so TypeScript can narrow success and failure cases safely; an HTTP 429 should be identified from `response.status`, not by parsing an error message.
+- **TODO:** Define the result type, update the API helper and hook, and render a user-triggered retry action for 429.

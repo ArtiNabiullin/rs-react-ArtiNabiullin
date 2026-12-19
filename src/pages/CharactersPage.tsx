@@ -8,7 +8,7 @@ export function CharactersPage() {
   const page = Number(searchParams.get('page') ?? '1');
   const search = searchParams.get('search') ?? '';
 
-  const { characters, isLoading, error } = useCharacters(page, search);
+  const { characters, isLoading, error, info } = useCharacters(page, search);
 
   useEffect(() => {
     if (!searchParams.has('page')) {
@@ -22,6 +22,12 @@ export function CharactersPage() {
     const nextParams = new URLSearchParams(searchParams);
     nextParams.set('search', value);
     nextParams.set('page', '1');
+    setSearchParams(nextParams);
+  }
+
+  function handlePageChange(nextPage: number) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('page', String(nextPage));
     setSearchParams(nextParams);
   }
 
@@ -44,6 +50,22 @@ export function CharactersPage() {
           ))}
         </ul>
       )}
+      <div>
+        <button
+          type="button"
+          disabled={isLoading || page <= 1}
+          onClick={() => handlePageChange(page - 1)}
+        >
+          Previous
+        </button>
+        <button
+          type="button"
+          disabled={isLoading || !info || page >= info.pages}
+          onClick={() => handlePageChange(page + 1)}
+        >
+          Next
+        </button>
+      </div>
     </>
   );
 }
