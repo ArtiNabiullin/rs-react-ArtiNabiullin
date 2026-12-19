@@ -17,3 +17,8 @@ export type Character = {
   species: string;
   image: string;
 };
+
+export type SearchFormProps = {
+  initialSearch: string;
+  onSearch: (value: string) => void;
+};

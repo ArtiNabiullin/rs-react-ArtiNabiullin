@@ -127,3 +127,27 @@
 - **Decision & justification:** Redirect to `/characters` and update the existing assertion — "удобнее".
 - **Concepts explained:** An index route can match the parent path `/`; `<Navigate replace>` changes the URL to the catalog route without adding an extra history entry.
 - **TODO:** Rename the outdated smoke-test description and test title when replacing the catalog placeholder.
+
+## 2026-12-19 — Search form component
+
+- **Did:** Chose to build the search form as a separate `SearchForm` component; implementation has not started.
+- **Options considered:** Put the form inside `CharactersPage`, or create a separate component; criteria included keeping the current page readable and supporting future reuse. Reading: docs/router.md — Hooks (`useSearchParams`).
+- **Decision & justification:** Use a separate `SearchForm` component — "понятнее и легче поддерживать".
+- **Concepts explained:** The form keeps the text being typed as a draft; submitting sends it to the page, which updates URL search params and resets `page` to `1`.
+- **TODO:** Define the props between the page and form, then implement the form and submit behavior.
+
+## 2026-12-19 — Search draft ownership
+
+- **Did:** Chose to keep the not-yet-submitted search text inside `SearchForm`; implementation has not started.
+- **Options considered:** Keep the draft in `SearchForm` and notify the page on submit, or keep it in `CharactersPage` and pass controlled value/change props. Criteria included clarity of responsibilities and data flow. Reading: docs/router.md — Hooks (`useSearchParams`).
+- **Decision & justification:** Keep the draft in `SearchForm` — "Чёткое разделение ответственности".
+- **Concepts explained:** The URL contains the applied search; the form's local state contains the draft until submission.
+- **TODO:** Verify search and browser back/forward behavior in the running app.
+
+## 2026-12-19 — Search form and URL integration
+
+- **Did:** Added a `SearchForm` with local draft state and connected submit to `CharactersPage`, which updates `search` and resets `page` to `1`. The form remains visible while results load or an error is shown. `pnpm build` passed.
+- **Options considered:** Keep the search form in the page or separate it; keep the draft in the form or page. The student chose a separate form and local draft for separation of responsibilities.
+- **Decision & justification:** Separate `SearchForm` and keep its draft locally — "понятнее и легче поддерживать"; "Чёткое разделение ответственности".
+- **Concepts explained:** Submitting the form updates URL query parameters, which changes the hook inputs and triggers a new fetch. `preventDefault()` prevents a browser page reload.
+- **TODO:** Manually verify that submitting a search updates results and URL; check how the input behaves when navigating Back/Forward.

@@ -1,6 +1,7 @@
 import { useSearchParams } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters';
 import { useEffect } from 'react';
+import { SearchForm } from '../SearchForm';
 
 export function CharactersPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -17,24 +18,32 @@ export function CharactersPage() {
     }
   }, [searchParams, setSearchParams]);
 
-  if (isLoading) {
-    return <p>Loading characters...</p>;
-  }
-
-  if (error) {
-    return <p role="alert">Failed to load characters: {error}</p>;
+  function handleSearch(value: string) {
+    const nextParams = new URLSearchParams(searchParams);
+    nextParams.set('search', value);
+    nextParams.set('page', '1');
+    setSearchParams(nextParams);
   }
 
   return (
-    <ul>
-      {characters.map((character) => (
-        <li key={character.id}>
-          <img src={character.image} alt={character.name} />
-          <h2>{character.name}</h2>
-          <p>{character.species}</p>
-          <p>{character.status}</p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <SearchForm initialSearch={search} onSearch={handleSearch} />
+      {isLoading ? (
+        <p>Loading characters...</p>
+      ) : error ? (
+        <p role="alert">Failed to load characters: {error}</p>
+      ) : (
+        <ul>
+          {characters.map((character) => (
+            <li key={character.id}>
+              <img src={character.image} alt={character.name} />
+              <h2>{character.name}</h2>
+              <p>{character.species}</p>
+              <p>{character.status}</p>
+            </li>
+          ))}
+        </ul>
+      )}
+    </>
   );
 }
