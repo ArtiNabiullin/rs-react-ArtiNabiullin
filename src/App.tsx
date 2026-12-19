@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router';
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { DashboardLayout } from './DashboardLayout';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -15,6 +15,7 @@ export function App() {
     <BrowserRouter>
       <Routes>
         <Route element={<DashboardLayout />}>
+          <Route index element={<Navigate to="/characters" replace />} />
           <Route path="characters" element={<div>Characters:</div>} />
           <Route path="about" element={<div>About:</div>} />
           <Route path="*" element={<NotFoundPage />} />
