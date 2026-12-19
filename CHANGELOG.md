@@ -114,16 +114,16 @@
 
 ## 2026-12-19 — Character loading hook
 
-- **Did:** Implemented `useCharacters(page, search)` with character, pagination, loading, and error state; it calls `getData` in an effect and returns those values. `pnpm build` passed.
+- **Did:** Implemented `useCharacters(page, search)` and connected it to `CharactersPage`, which reads URL parameters and renders loading, error, and character-card states. `pnpm build` passed.
 - **Options considered:** Keep request/state in the page or separate the data logic into a custom hook; criteria included keeping display code readable and separating responsibilities.
 - **Decision & justification:** Use a separate hook — "Для декомпозиции функции и без свалки всей логики и отрисовки в один файл".
 - **Concepts explained:** `useEffect` runs after rendering and again when its dependencies change; the hook returns current state, and React re-renders consumers after state updates.
-- **TODO:** Connect the hook to the catalog route and render loading, error, and character-list states; consider cleanup for out-of-order requests.
+- **TODO:** Update the outdated App smoke-test assertion; then add the search form and URL update behavior.
 
 ## 2026-12-19 — Default catalog route
 
-- **Did:** Added an index route that redirects `/` to `/characters`; the existing smoke test was edited but still queries the catalog text as a heading.
+- **Did:** Added an index route that redirects `/` to `/characters` and updated the smoke-test assertion to check the visible catalog text. `pnpm test` passed.
 - **Options considered:** Redirect `/` to the existing `/characters` route, or move the catalog itself to `/`; update the stale test assertion to the current app behavior, or temporarily remove it.
 - **Decision & justification:** Redirect to `/characters` and update the existing assertion — "удобнее".
 - **Concepts explained:** An index route can match the parent path `/`; `<Navigate replace>` changes the URL to the catalog route without adding an extra history entry.
-- **TODO:** Query the visible `Characters:` text rather than a heading, then run `pnpm test`.
+- **TODO:** Rename the outdated smoke-test description and test title when replacing the catalog placeholder.
