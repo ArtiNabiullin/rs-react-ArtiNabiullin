@@ -111,3 +111,11 @@
 - **Decision & justification:** Use a separate API function — the student expects this to prevent repeated requests.
 - **Concepts explained:** A separate function separates network code but does not itself prevent repeated requests; `useEffect` dependencies control when the request starts, while cleanup/abort can handle an outdated in-flight request. Query parameters follow `?` in the URL.
 - **TODO:** Implement the hook's effect and loading/error states, then connect it to the catalog page.
+
+## 2026-12-19 — Character loading hook
+
+- **Did:** Implemented `useCharacters(page, search)` with character, pagination, loading, and error state; it calls `getData` in an effect and returns those values. `pnpm build` passed.
+- **Options considered:** Keep request/state in the page or separate the data logic into a custom hook; criteria included keeping display code readable and separating responsibilities.
+- **Decision & justification:** Use a separate hook — "Для декомпозиции функции и без свалки всей логики и отрисовки в один файл".
+- **Concepts explained:** `useEffect` runs after rendering and again when its dependencies change; the hook returns current state, and React re-renders consumers after state updates.
+- **TODO:** Connect the hook to the catalog route and render loading, error, and character-list states; consider cleanup for out-of-order requests.
