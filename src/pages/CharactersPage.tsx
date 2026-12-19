@@ -37,7 +37,7 @@ export function CharactersPage() {
       {isLoading ? (
         <p>Loading characters...</p>
       ) : error ? (
-        <p role="alert">Failed to load characters: {error}</p>
+        <p role="alert">Failed to load characters: {error.message}</p>
       ) : (
         <ul>
           {characters.map((character) => (

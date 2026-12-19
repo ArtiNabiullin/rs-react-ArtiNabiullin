@@ -1,6 +1,6 @@
-import type { CharactersResponse } from '../types/types';
+import type { ApiResult } from '../types/types';
 
-export async function getData(page: number, search: string): Promise<CharactersResponse> {
+export async function getData(page: number, search: string): Promise<ApiResult> {
   const params = new URLSearchParams();
   params.set('page', String(page));
 
@@ -10,10 +10,17 @@ export async function getData(page: number, search: string): Promise<CharactersR
   const response = await fetch(`https://rickandmortyapi.com/api/character/?${params.toString()}`);
 
   if (!response.ok) {
-    throw new Error('Request failed');
+    return {
+      ok: false,
+      status: response.status,
+      error: 'Request failed',
+    };
   }
 
   const payload = await response.json();
 
-  return payload;
+  return {
+    ok: true,
+    data: payload,
+  };
 }

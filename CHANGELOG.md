@@ -186,7 +186,7 @@
 
 ## 2026-12-19 — Retry trigger
 
-- **Did:** Chose to trigger a manual retry by changing a retry counter observed by the hook's effect; implementation has not started.
+- **Did:** Chose to trigger a manual retry by changing a retry counter observed by the hook's effect; implementation is still pending.
 - **Options considered:** Return a direct `retry` function that starts the request, or increment a retry counter so the existing effect runs again; criteria included keeping one request flow and ease of tracing.
 - **Decision & justification:** Use a retry counter with `useEffect` — "полезнее в практике".
 - **Concepts explained:** Adding the retry counter to effect dependencies makes a user-triggered counter change run the same request logic again.
@@ -194,8 +194,16 @@
 
 ## 2026-12-19 — API error result shape
 
-- **Did:** Chose for the API helper to return a result object that represents either data or an error; implementation has not started.
+- **Did:** Updated `getData` to return a discriminated result for successful responses or HTTP errors. The hook stores HTTP and thrown errors in a typed status/message object, and the page renders the error message. `pnpm build` passed.
 - **Options considered:** Throw a custom error carrying an HTTP status, or return a typed result object containing either successful data or error/status information.
 - **Decision & justification:** Declined — chose a result object but gave no reason. Justification still owed.
 - **Concepts explained:** A result can be modeled as a discriminated union so TypeScript can narrow success and failure cases safely; an HTTP 429 should be identified from `response.status`, not by parsing an error message.
-- **TODO:** Define the result type, update the API helper and hook, and render a user-triggered retry action for 429.
+- **TODO:** Handle fetch/network exceptions consistently and add a user-triggered retry action for 429.
+
+## 2026-12-19 — Hook error state
+
+- **Did:** Implemented the hook's error state as an object containing status and message, handled returned HTTP failures separately from rejected requests, and updated the page to render `error.message`. `pnpm build` passed.
+- **Options considered:** Store status and message in one error object, or keep them in separate React state values; criteria included keeping related information together and checking the 429 case in the page.
+- **Decision & justification:** Declined — chose one error object but gave no reason. Justification still owed.
+- **Concepts explained:** HTTP failures returned by `getData` must be handled in the result branch, not in `catch`; `catch` handles rejected promises such as network failures.
+- **TODO:** Expose the retry counter/function from the hook.

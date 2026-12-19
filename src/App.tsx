@@ -1,6 +1,6 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import { DashboardLayout } from './DashboardLayout';
-import { NotFoundPage } from './NotFoundPage';
+import { DashboardLayout } from './pages/DashboardLayout';
+import { NotFoundPage } from './pages/NotFoundPage';
 import { CharactersPage } from './pages/CharactersPage';
 
 /**
