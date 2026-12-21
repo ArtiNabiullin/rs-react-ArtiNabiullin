@@ -8,6 +8,9 @@ export function AboutPage() {
         Creator - Artur Nabiullin
         <a href="https://github.com/ArtiNabiullin">(ArtiNabiullin)</a>
       </p>
+      <p>
+        RSS React Course -<a href="https://rs.school/ru/courses/reactjs"> React</a>
+      </p>
     </section>
   );
 }

@@ -2,7 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { DashboardLayout } from './pages/DashboardLayout/DashboardLayout';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 import { CharactersPage } from './pages/CharactersPage/CharactersPage';
-import { CharacterDetailRoute } from './components/CharacterDetailRoute';
+import { CharacterDetailRoute } from './components/CharacterDetailRoute/CharacterDetailRoute';
 import './App.css';
 import { AboutPage } from './pages/AboutPage/AboutPage';
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Character } from '../types/types';
-import { getCharacter } from '../api/getCharacter';
+import { getCharacter } from '../api/getCharacter/getCharacter';
 
 export function useCharacter(id: number) {
   const [character, setCharacter] = useState<Character>();

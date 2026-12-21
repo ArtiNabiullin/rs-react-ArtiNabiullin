@@ -1,5 +1,5 @@
 import { useParams } from 'react-router';
-import { CharacterPanel } from './CharacterPanel/CharacterPanel';
+import { CharacterPanel } from '../CharacterPanel/CharacterPanel';
 
 export function CharacterDetailRoute() {
   const { id } = useParams();

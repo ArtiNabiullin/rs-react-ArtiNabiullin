@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import type { Character, Info, RequestError } from '../types/types';
-import { getData } from '../api/getData';
+import { getData } from '../api/getData/getData';
 
 export function useCharacters(page: number, search: string) {
   const [characters, setCharacters] = useState<Character[]>([]);

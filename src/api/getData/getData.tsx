@@ -1,4 +1,4 @@
-import type { ApiResult, CharactersResponse } from '../types/types';
+import type { ApiResult, CharactersResponse } from '../../types/types';
 
 export async function getData(
   page: number,

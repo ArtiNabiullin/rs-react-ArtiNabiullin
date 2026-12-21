@@ -319,3 +319,59 @@
 - **Decision & justification:** Restore `CharacterDetailRoute` to `src/components` and update imports to match the real folder structure.
 - **Concepts explained:** Relative imports depend on the current file location, so moving a file requires checking every parent and child path.
 - **TODO:** Run build and formatting checks.
+
+## 2026-12-21 — Unit coverage scope
+
+- **Did:** Chose to measure coverage for application logic rather than CSS files; no configuration changed yet.
+- **Options considered:** Include CSS sources in the coverage report or scope coverage to executable TypeScript/TSX; criteria included what Vitest can measure meaningfully and the assignment's coverage thresholds. Reading: `docs/TASK.md` — Unit tests; `docs/README.md` — Vitest and React Testing Library.
+- **Decision & justification:** Measure only application logic because "пишем тесты только на функции логики приложения".
+- **Concepts explained:** Coverage percentages describe executed code paths, not the number of test cases; stylesheet files are not logic executed by these unit tests.
+- **TODO:** Exclude CSS from Vitest coverage, rerun the report, and then add focused tests for routing, pagination, and detail behavior.
+
+## 2026-12-21 — First unit test: pagination
+
+- **Did:** The student added a pagination test that clicks Next and checks that the URL page becomes 2. A shared `beforeEach` now mocks `fetch` for the tests, and `pnpm test` passes (3 tests).
+- **Options considered:** Start with pagination, detail rendering, or the 404 route; criteria included which required behavior is easiest to understand and verify first. Reading: `docs/README.md` — Vitest and React Testing Library; `docs/router.md` — URL hooks and Navigation/Outlet.
+- **Decision & justification:** Start with pagination because "более понятный".
+- **Concepts explained:** A pagination interaction test arranges a known URL and mocked API response, performs a user click, then asserts the URL. `findByRole` waits for an element to appear, but not for it to become enabled.
+- **TODO:** Assert the 404 return link; then run the coverage report after the required unit-test areas are covered.
+
+## 2026-12-21 — Next unit test: 404 route
+
+- **Did:** Added an unknown-route test that checks the 404 message and the return-to-catalog link; `pnpm test` passed (3 tests).
+- **Options considered:** Test the detail view or an unknown-route/404 state; criteria included setup simplicity and which required behavior is easiest to verify visibly. Reading: `docs/TASK.md` — Unit tests and 404 page; `docs/router.md` — Navigation and Outlet.
+- **Decision & justification:** Start with the unknown-route test because "проще".
+- **Concepts explained:** The app's wildcard route matches paths not handled by the catalog or About routes.
+- **TODO:** Verify that the 404 link points to `/characters`; next, add the selected isolated detail-view test.
+
+## 2026-12-21 — Detail view unit test
+
+- **Did:** The student added a `CharacterPanel` success-path test with a mocked character response. `pnpm coverage` now passes all 4 tests; coverage is 71.59% statements and 72.41% lines, below the 80% thresholds.
+- **Options considered:** Render `CharacterPanel` in a `MemoryRouter`, or render the full `App` at `/characters/1`; criteria included whether this test should focus on the panel or also cover route-parameter integration and how much mock setup is needed. Reading: `docs/TASK.md` — Unit tests; `docs/router.md` — Navigation and Outlet.
+- **Decision & justification:** Test `CharacterPanel` separately because "проще".
+- **Concepts explained:** `CharacterPanel` uses router context for its close link; `useCharacter` expects one character object, while the catalog API returns a list response.
+- **TODO:** Add focused tests for uncovered route/form/data branches as needed to reach the coverage thresholds, then rerun `pnpm coverage`.
+
+## 2026-12-21 — Basic tests for uncovered logic
+
+- **Did:** Added API success/error tests, SearchForm submit test, CharacterDetailRoute valid/invalid ID and request-error tests, About navigation coverage, and catalog search/retry/network-error tests. Excluded CSS files from executable-code coverage. All 16 unit tests pass; coverage is 98.86% statements, 89.58% branches, 96.15% functions, and 98.85% lines.
+- **Options considered:** Add separate component/API tests with mocked network responses, or extend only the full-App integration tests; criteria included simple focused assertions and coverage of the application logic branches. Reading: `docs/README.md` — Vitest and React Testing Library; `docs/TASK.md` — Unit tests.
+- **Decision & justification:** Continue the existing choice to test components separately with mocked API data because it is "проще" to read and debug; measure application logic rather than CSS because "пишем тесты только на функции логики приложения".
+- **Concepts explained:** A successful coverage threshold comes from exercising distinct success, HTTP-error, network-error, and interaction paths; CSS is not executable logic for these unit tests.
+- **TODO:** No coverage-threshold work remains. Oxlint reports existing warnings in application code and the Playwright example.
+
+## 2026-12-21 — E2E API fixture strategy
+
+- **Did:** Recorded the network approach for the required E2E journeys before changing their specs.
+- **Options considered:** Use the live Rick & Morty API, or intercept requests with Playwright and return fixture data; criteria included repeatability, external availability, and keeping assertions focused on user-visible behavior. Reading: `docs/README.md` — Playwright.
+- **Decision & justification:** Intercept requests and use fixtures — "чтобы не нагружать запросами сервер".
+- **Concepts explained:** Playwright can fulfill intercepted API requests while the browser still exercises the built application and its visible behavior.
+- **TODO:** Replace duplicate 404 checks with the four planned user journeys, then run `pnpm e2e`.
+
+## 2026-12-21 — E2E live API choice
+
+- **Did:** Added simple Playwright journeys for pagination, opening/closing details, search, and 404 return navigation using the live API. `pnpm e2e` passes all 4 tests against the configured build-and-preview server.
+- **Options considered:** Call the live Rick & Morty API, or intercept requests and serve fixtures; criteria included simplicity, external-service availability, and request load. Reading: `docs/README.md` — Playwright.
+- **Decision & justification:** Declined by student — chose the live API but gave no reason. Justification still owed.
+- **Concepts explained:** E2E checks the app through visible browser interactions; a live API makes test results dependent on the external service.
+- **TODO:** None.

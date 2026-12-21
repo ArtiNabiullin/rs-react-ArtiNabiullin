@@ -19,15 +19,15 @@ export function CharacterPanel({ id }: { id: number }) {
           <p className="character-panel__status" role="alert">
             {errorCharacter}
           </p>
-        ) : !character ? (
-          <p className="character-panel__status">Character not found.</p>
-        ) : (
+        ) : character ? (
           <article className="character-panel__content">
             <img className="character-panel__image" src={character.image} alt={character.name} />
             <h2>{character.name}</h2>
             <p>Species: {character.species}</p>
             <p>Status: {character.status}</p>
           </article>
+        ) : (
+          <p className="character-panel__status">Character not found.</p>
         )}
       </aside>
     </div>

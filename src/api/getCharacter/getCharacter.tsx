@@ -1,4 +1,4 @@
-import type { ApiResult, Character } from '../types/types';
+import type { ApiResult, Character } from '../../types/types';
 
 export async function getCharacter(id: number): Promise<ApiResult<Character>> {
   const response = await fetch(`https://rickandmortyapi.com/api/character/${id}`);
