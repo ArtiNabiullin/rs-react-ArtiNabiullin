@@ -1,4 +1,4 @@
-import { useSearchParams } from 'react-router';
+import { Link, Outlet, useSearchParams } from 'react-router';
 import { useCharacters } from '../hooks/useCharacters';
 import { useEffect } from 'react';
 import { SearchForm } from '../SearchForm';
@@ -51,10 +51,14 @@ export function CharactersPage() {
           <ul>
             {characters.map((character) => (
               <li key={character.id}>
-                <img src={character.image} alt={character.name} />
-                <h2>{character.name}</h2>
-                <p>{character.species}</p>
-                <p>{character.status}</p>
+                <Link
+                  to={`/characters/${character.id}${searchParams.toString() ? `?${searchParams.toString()}` : ''}`}
+                >
+                  <img src={character.image} alt={character.name} />
+                  <h2>{character.name}</h2>
+                  <p>{character.species}</p>
+                  <p>{character.status}</p>
+                </Link>
               </li>
             ))}
           </ul>
@@ -77,6 +81,7 @@ export function CharactersPage() {
           </div>
         </>
       )}
+      <Outlet />
     </>
   );
 }

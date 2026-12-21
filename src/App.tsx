@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { DashboardLayout } from './pages/DashboardLayout';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { CharactersPage } from './pages/CharactersPage';
+import { CharacterDetailRoute } from './components/CharacterDetailRoute';
 
 /**
  * Placeholder starting point.
@@ -17,7 +18,9 @@ export function App() {
       <Routes>
         <Route element={<DashboardLayout />}>
           <Route index element={<Navigate to="/characters" replace />} />
-          <Route path="characters" element={<CharactersPage />} />
+          <Route path="characters" element={<CharactersPage />}>
+            <Route path=":id" element={<CharacterDetailRoute />} />
+          </Route>
           <Route path="about" element={<div>About:</div>} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -4,13 +4,13 @@ import { getCharacter } from '../api/getCharacter';
 
 export function useCharacter(id: number) {
   const [character, setCharacter] = useState<Character>();
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [isLoadingCharacter, setIsLoadingCharacter] = useState<boolean>(true);
+  const [errorCharacter, setErrorCharacter] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchData() {
-      setIsLoading(true);
-      setError(null);
+      setIsLoadingCharacter(true);
+      setErrorCharacter(null);
 
       try {
         const dataResult = await getCharacter(id);
@@ -19,18 +19,18 @@ export function useCharacter(id: number) {
           setCharacter(dataResult.data);
         } else {
           setCharacter(undefined);
-          setError(dataResult.error);
+          setErrorCharacter(dataResult.error);
         }
       } catch (err) {
         setCharacter(undefined);
-        setError(err instanceof Error ? err.message : 'Network error occurred');
+        setErrorCharacter(err instanceof Error ? err.message : 'Network error occurred');
       } finally {
-        setIsLoading(false);
+        setIsLoadingCharacter(false);
       }
     }
 
     fetchData();
   }, [id]);
 
-  return { character, isLoading, error };
+  return { character, isLoadingCharacter, errorCharacter };
 }

@@ -218,16 +218,24 @@
 
 ## 2026-12-20 — Generic API result for detail data
 
-- **Did:** Added generic `ApiResult<T>`, applied it to list and detail API functions, and created `useCharacter(id)` with loading, character, and error state. `pnpm build` passed.
+- **Did:** Added generic `ApiResult<T>`, applied it to list and detail API functions, created `useCharacter(id)`, added the nested `:id` route and catalog `Outlet`, and implemented ID validation plus the detail loading/error/data branches. `CharacterDetailRoute` is now imported and `pnpm build` passes.
 - **Options considered:** Add a separate result type for one-character requests, or make the existing discriminated union generic; criteria included immediate readability, avoiding duplicated result shapes, and practice with TypeScript generics. Reading: existing `ApiResult` in `src/types/types.ts` and `getData` in `src/api/getData.tsx`.
 - **Decision & justification:** Use `ApiResult<T>` — "хочу больше практики в дженериках".
 - **Concepts explained:** A generic type uses a placeholder type parameter so one result structure can wrap different data shapes while preserving their types.
-- **TODO:** Add the nested detail route and panel, validate route IDs before requesting, and decide whether the detail hook should preserve HTTP status in its error state.
+- **TODO:** Add a close control to the detail panel that returns to the catalog while preserving page/search.
 
 ## 2026-12-21 — Invalid character ID behavior
 
-- **Did:** Chose to show an invalid/non-numeric character ID as a "Character not found" message inside the detail panel; implementation has not started.
+- **Did:** Chose to show an invalid/non-numeric character ID as a "Character not found" message inside the detail panel; `CharacterDetailRoute` implements this validation and message.
 - **Options considered:** Route invalid IDs to the app-wide 404 page, or keep the catalog and show a character-specific not-found message in the detail panel; criteria included whether the user should retain the list context. Reading: docs/TASK.md — Master-detail via `Outlet` and 404 requirements.
 - **Decision & justification:** Show the message inside the panel — "Более корректно отобразить его в панели персонажей".
 - **Concepts explained:** `useParams` returns route values as strings; `Number("abc")` becomes `NaN`, so the converted ID must be validated before an API request.
-- **TODO:** Implement the generic API result and single-character fetch flow, then make the detail component handle invalid IDs and API 404 responses.
+- **TODO:** Consider distinguishing API 404 responses from other detail-fetch errors; invalid non-numeric IDs are already handled before requesting.
+
+## 2026-12-21 — Character detail links
+
+- **Did:** Wrapped each list card in a React Router `Link` to `/characters/:id`, retaining the current query string. `pnpm build` passed.
+- **Options considered:** Navigate using a router link and preserve the current `page`/`search` query parameters, or navigate without preserving catalog state; criteria included keeping the list context when detail is closed.
+- **Decision & justification:** Preserve page and search state in the detail URL, as previously chosen for the master-detail flow.
+- **Concepts explained:** `Link` performs client-side navigation; appending the current serialized search parameters keeps the URL state shareable.
+- **TODO:** Add a close control and verify selecting/closing a character preserves the current catalog state.
