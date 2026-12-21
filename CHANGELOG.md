@@ -232,6 +232,14 @@
 - **Concepts explained:** GitHub Actions builds and publishes the `dist` artifact; Vite's `base` setting ensures asset URLs include the repository subpath on GitHub Pages.
 - **TODO:** Configure the repository's Pages source as GitHub Actions and verify the published site after a push to `routing`.
 
+## 2026-12-21 — React Router deployment basename
+
+- **Did:** Configured `BrowserRouter` to use Vite's `BASE_URL` as its basename. The workflow's existing `BASE_PATH` already matches `/rs-react-ArtiNabiullin/`; a Pages-prefixed build emits assets under that path.
+- **Options considered:** Keep the `/routing/` URL and build prefix, or use the project URL `/rs-react-ArtiNabiullin/`; criteria included the URL returned by the deployment action and the address intended for the live demo. Reading: `docs/TASK.md` — Deployment; `docs/router.md` — URL values.
+- **Decision & justification:** Declined by student — chose the project URL without `/routing/` but gave no reason. Justification still owed.
+- **Concepts explained:** Vite's `base` prefixes built assets; React Router's `basename` makes route matching account for the same deployment prefix.
+- **TODO:** Push to `routing` and verify the newly deployed project URL.
+
 ## 2026-12-20 — Generic API result for detail data
 
 - **Did:** Added generic `ApiResult<T>`, applied it to list and detail API functions, created `useCharacter(id)`, added the nested `:id` route and catalog `Outlet`, and implemented ID validation plus the detail loading/error/data branches. `CharacterDetailRoute` is now imported and `pnpm build` passes.

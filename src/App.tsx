@@ -16,7 +16,7 @@ import { AboutPage } from './pages/AboutPage/AboutPage';
  */
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <Routes>
         <Route element={<DashboardLayout />}>
           <Route index element={<Navigate to="/characters" replace />} />
