@@ -4,6 +4,7 @@ import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 import { CharactersPage } from './pages/CharactersPage/CharactersPage';
 import { CharacterDetailRoute } from './components/CharacterDetailRoute';
 import './App.css';
+import { AboutPage } from './pages/AboutPage/AboutPage';
 
 /**
  * Placeholder starting point.
@@ -22,15 +23,7 @@ export function App() {
           <Route path="characters" element={<CharactersPage />}>
             <Route path=":id" element={<CharacterDetailRoute />} />
           </Route>
-          <Route
-            path="about"
-            element={
-              <section className="about-page">
-                <h1>About</h1>
-                <p>Character catalog for the RS School React course.</p>
-              </section>
-            }
-          />
+          <Route path="about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
