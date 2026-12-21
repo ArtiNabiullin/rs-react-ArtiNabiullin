@@ -218,11 +218,11 @@
 
 ## 2026-12-20 — Generic API result for detail data
 
-- **Did:** Added generic `ApiResult<T>` and applied `ApiResult<CharactersResponse>` to the list API function. `pnpm build` passed.
+- **Did:** Added generic `ApiResult<T>`, applied `ApiResult<CharactersResponse>` to the list API function, and added `getCharacter(id)` returning `ApiResult<Character>`. `pnpm build` passed.
 - **Options considered:** Add a separate result type for one-character requests, or make the existing discriminated union generic; criteria included immediate readability, avoiding duplicated result shapes, and practice with TypeScript generics. Reading: existing `ApiResult` in `src/types/types.ts` and `getData` in `src/api/getData.tsx`.
 - **Decision & justification:** Use `ApiResult<T>` — "хочу больше практики в дженериках".
 - **Concepts explained:** A generic type uses a placeholder type parameter so one result structure can wrap different data shapes while preserving their types.
-- **TODO:** Add a single-character API function using `ApiResult<Character>`, then create the nested detail route and panel.
+- **TODO:** Create the character-detail hook and nested route/panel; validate route IDs before requesting.
 
 ## 2026-12-21 — Invalid character ID behavior
 
