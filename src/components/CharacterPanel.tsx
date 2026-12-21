@@ -1,30 +1,28 @@
+import { Link, useLocation } from 'react-router';
 import { useCharacter } from '../hooks/useCharacter';
 
 export function CharacterPanel({ id }: { id: number }) {
   const { character, isLoadingCharacter, errorCharacter } = useCharacter(id);
-
-  if (isLoadingCharacter) {
-    return <p>Loading character...</p>;
-  }
-
-  if (errorCharacter) {
-    return (
-      <div>
-        <p>{errorCharacter}</p>
-      </div>
-    );
-  }
-
-  if (!character) {
-    return <p>Character not found.</p>;
-  }
+  const location = useLocation();
 
   return (
-    <article>
-      <img src={character.image} alt={character.name} />
-      <h2>{character.name}</h2>
-      <p>{character.species}</p>
-      <p>{character.status}</p>
-    </article>
+    <aside>
+      <Link to={`/characters${location.search}`}>Close</Link>
+
+      {isLoadingCharacter ? (
+        <p>Loading character...</p>
+      ) : errorCharacter ? (
+        <p role="alert">{errorCharacter}</p>
+      ) : !character ? (
+        <p>Character not found.</p>
+      ) : (
+        <article>
+          <img src={character.image} alt={character.name} />
+          <h2>{character.name}</h2>
+          <p>{character.species}</p>
+          <p>{character.status}</p>
+        </article>
+      )}
+    </aside>
   );
 }

@@ -238,4 +238,12 @@
 - **Options considered:** Navigate using a router link and preserve the current `page`/`search` query parameters, or navigate without preserving catalog state; criteria included keeping the list context when detail is closed.
 - **Decision & justification:** Preserve page and search state in the detail URL, as previously chosen for the master-detail flow.
 - **Concepts explained:** `Link` performs client-side navigation; appending the current serialized search parameters keeps the URL state shareable.
-- **TODO:** Add a close control and verify selecting/closing a character preserves the current catalog state.
+- **TODO:** Manually verify opening/closing preserves catalog state.
+
+## 2026-12-21 — Detail panel close control
+
+- **Did:** Added a "Close" React Router link to `CharacterPanel`, targeting `/characters` with the current query string; the shared panel layout keeps it visible while loading, on error, and after success. `pnpm build` passed.
+- **Options considered:** Use a link to return to the catalog, or a button that navigates programmatically; criteria included semantic clarity and implementation simplicity.
+- **Decision & justification:** Use a "Close" link — "проще".
+- **Concepts explained:** The close link should navigate to `/characters` while retaining the current query string, so page and search remain unchanged.
+- **TODO:** Manually verify the URL after opening/closing a character; add styles so the panel appears beside the catalog.
