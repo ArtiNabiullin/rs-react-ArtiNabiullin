@@ -7,6 +7,11 @@ export function useCharacters(page: number, search: string) {
   const [info, setInfo] = useState<Info | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(false);
   const [error, setError] = useState<RequestError | null>(null);
+  const [retryCount, setRetryCount] = useState<number>(0);
+
+  function retry() {
+    setRetryCount((prev) => prev + 1);
+  }
 
   useEffect(() => {
     async function fetchData() {
@@ -33,6 +38,6 @@ export function useCharacters(page: number, search: string) {
       }
     }
     fetchData();
-  }, [page, search]);
-  return { characters, info, isLoading, error };
+  }, [page, search, retryCount]);
+  return { characters, info, isLoading, error, retry };
 }

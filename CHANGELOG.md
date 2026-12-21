@@ -186,11 +186,11 @@
 
 ## 2026-12-19 — Retry trigger
 
-- **Did:** Chose to trigger a manual retry by changing a retry counter observed by the hook's effect; implementation is still pending.
+- **Did:** Added a retry counter and callback to `useCharacters`, and a Retry button shown for HTTP 429. Validation found the counter is not yet in the effect dependencies, so `pnpm build` fails with an unused-variable error.
 - **Options considered:** Return a direct `retry` function that starts the request, or increment a retry counter so the existing effect runs again; criteria included keeping one request flow and ease of tracing.
 - **Decision & justification:** Use a retry counter with `useEffect` — "полезнее в практике".
 - **Concepts explained:** Adding the retry counter to effect dependencies makes a user-triggered counter change run the same request logic again.
-- **TODO:** Decide how the API helper communicates HTTP status to the hook, then implement the 429 message and retry button.
+- **TODO:** Add the retry counter to the effect dependencies and verify the build.
 
 ## 2026-12-19 — API error result shape
 
@@ -207,3 +207,27 @@
 - **Decision & justification:** Declined — chose one error object but gave no reason. Justification still owed.
 - **Concepts explained:** HTTP failures returned by `getData` must be handled in the result branch, not in `catch`; `catch` handles rejected promises such as network failures.
 - **TODO:** Expose the retry counter/function from the hook.
+
+## 2026-12-20 — Starting the E2E learning block
+
+- **Did:** Replaced the stale Playwright smoke test with checks for the unknown-route 404 and return link. `pnpm e2e` ran 4 tests: 3 passed; the click-navigation test failed because it expected `/characters` while the app correctly redirects to `/characters?page=1`.
+- **Options considered:** Start with the 404 flow, search flow, or pagination flow; criteria included how many parts of the app each test requires and whether it depends on the external API. The E2E tests will use inline user actions, and the planned suite still covers pagination, detail open/close, search, and 404.
+- **Decision & justification:** Begin with unknown-route 404 because it is "проще в понимании".
+- **Concepts explained:** Playwright uses a browser page fixture, role-based locators, and auto-waiting assertions; the configured webServer builds and previews the app.
+- **TODO:** Adjust the click test's URL expectation to allow the required `page=1` query, rerun E2E, then practice a search flow using `fill` and `click`; write a unit/RTL test after the E2E exercise. Detail-flow tests wait until the detail route is implemented.
+
+## 2026-12-20 — Generic API result for detail data
+
+- **Did:** Added generic `ApiResult<T>` and applied `ApiResult<CharactersResponse>` to the list API function. `pnpm build` passed.
+- **Options considered:** Add a separate result type for one-character requests, or make the existing discriminated union generic; criteria included immediate readability, avoiding duplicated result shapes, and practice with TypeScript generics. Reading: existing `ApiResult` in `src/types/types.ts` and `getData` in `src/api/getData.tsx`.
+- **Decision & justification:** Use `ApiResult<T>` — "хочу больше практики в дженериках".
+- **Concepts explained:** A generic type uses a placeholder type parameter so one result structure can wrap different data shapes while preserving their types.
+- **TODO:** Add a single-character API function using `ApiResult<Character>`, then create the nested detail route and panel.
+
+## 2026-12-21 — Invalid character ID behavior
+
+- **Did:** Chose to show an invalid/non-numeric character ID as a "Character not found" message inside the detail panel; implementation has not started.
+- **Options considered:** Route invalid IDs to the app-wide 404 page, or keep the catalog and show a character-specific not-found message in the detail panel; criteria included whether the user should retain the list context. Reading: docs/TASK.md — Master-detail via `Outlet` and 404 requirements.
+- **Decision & justification:** Show the message inside the panel — "Более корректно отобразить его в панели персонажей".
+- **Concepts explained:** `useParams` returns route values as strings; `Number("abc")` becomes `NaN`, so the converted ID must be validated before an API request.
+- **TODO:** Implement the generic API result and single-character fetch flow, then make the detail component handle invalid IDs and API 404 responses.

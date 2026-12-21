@@ -1,6 +1,9 @@
-import type { ApiResult } from '../types/types';
+import type { ApiResult, CharactersResponse } from '../types/types';
 
-export async function getData(page: number, search: string): Promise<ApiResult> {
+export async function getData(
+  page: number,
+  search: string,
+): Promise<ApiResult<CharactersResponse>> {
   const params = new URLSearchParams();
   params.set('page', String(page));
 

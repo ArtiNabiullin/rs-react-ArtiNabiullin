@@ -5,7 +5,7 @@ export type Info = {
   prev: string | null;
 };
 
-type CharactersResponse = {
+export type CharactersResponse = {
   info: Info;
   results: Character[];
 };
@@ -23,9 +23,7 @@ export type SearchFormProps = {
   onSearch: (value: string) => void;
 };
 
-export type ApiResult =
-  | { ok: true; data: CharactersResponse }
-  | { ok: false; status: number; error: string };
+export type ApiResult<T> = { ok: true; data: T } | { ok: false; status: number; error: string };
 
 export type RequestError = {
   status: number | null;

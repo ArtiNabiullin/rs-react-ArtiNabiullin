@@ -8,7 +8,7 @@ export function CharactersPage() {
   const page = Number(searchParams.get('page') ?? '1');
   const search = searchParams.get('search') ?? '';
 
-  const { characters, isLoading, error, info } = useCharacters(page, search);
+  const { characters, isLoading, error, info, retry } = useCharacters(page, search);
 
   useEffect(() => {
     if (!searchParams.has('page')) {
@@ -34,38 +34,49 @@ export function CharactersPage() {
   return (
     <>
       <SearchForm initialSearch={search} onSearch={handleSearch} />
+
       {isLoading ? (
         <p>Loading characters...</p>
       ) : error ? (
-        <p role="alert">Failed to load characters: {error.message}</p>
+        <div>
+          <p>{error.message}</p>
+          {error.status === 429 && (
+            <button type="button" onClick={retry} disabled={isLoading}>
+              Retry
+            </button>
+          )}
+        </div>
       ) : (
-        <ul>
-          {characters.map((character) => (
-            <li key={character.id}>
-              <img src={character.image} alt={character.name} />
-              <h2>{character.name}</h2>
-              <p>{character.species}</p>
-              <p>{character.status}</p>
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul>
+            {characters.map((character) => (
+              <li key={character.id}>
+                <img src={character.image} alt={character.name} />
+                <h2>{character.name}</h2>
+                <p>{character.species}</p>
+                <p>{character.status}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div>
+            <button
+              type="button"
+              disabled={isLoading || page <= 1}
+              onClick={() => handlePageChange(page - 1)}
+            >
+              Previous
+            </button>
+            <button
+              type="button"
+              disabled={isLoading || !info || page >= info.pages}
+              onClick={() => handlePageChange(page + 1)}
+            >
+              Next
+            </button>
+          </div>
+        </>
       )}
-      <div>
-        <button
-          type="button"
-          disabled={isLoading || page <= 1}
-          onClick={() => handlePageChange(page - 1)}
-        >
-          Previous
-        </button>
-        <button
-          type="button"
-          disabled={isLoading || !info || page >= info.pages}
-          onClick={() => handlePageChange(page + 1)}
-        >
-          Next
-        </button>
-      </div>
     </>
   );
 }
