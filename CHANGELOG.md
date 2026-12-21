@@ -247,3 +247,59 @@
 - **Decision & justification:** Use a "Close" link — "проще".
 - **Concepts explained:** The close link should navigate to `/characters` while retaining the current query string, so page and search remain unchanged.
 - **TODO:** Manually verify the URL after opening/closing a character; add styles so the panel appears beside the catalog.
+
+## 2026-12-21 — Character panel basic styles
+
+- **Did:** Added `src/components/CharacterPanel.css` and imported it in `CharacterPanel.tsx`; added local class names for the panel, close link, image, content, and status states.
+- **Options considered:** Keep panel styling in a global stylesheet, or place a small component stylesheet next to `CharacterPanel.tsx`; criteria included local ownership and keeping the starter styles simple.
+- **Decision & justification:** Use a component-local CSS file — "нужно написать базовые простые стили рядом с компонентом".
+- **Concepts explained:** CSS class names scope visual rules through naming, while a component-local stylesheet keeps styles close to the markup they style.
+- **TODO:** Verify the panel at mobile and desktop widths, then refine layout together with the rest of the character catalog.
+
+## 2026-12-21 — Project-wide styling approach
+
+- **Did:** Recorded the visual implementation plan as a staged process.
+- **Options considered:** Apply styles to the whole project in one pass, or add and verify component-local styles in stages; criteria included ease of checking and explaining each component.
+- **Decision & justification:** Add local styles one component at a time — "Удобнее проверять и объяснять стили по одному компоненту".
+- **Concepts explained:** Component-local CSS keeps style ownership close to markup and makes each visual slice easier to review independently.
+- **TODO:** Start with the shared layout and navigation, then style the search, catalog, detail, about, and 404 slices.
+
+## 2026-12-21 — Shared layout and navigation styles
+
+- **Did:** Added `src/pages/DashboardLayout.css`, imported it from `DashboardLayout.tsx`, and added semantic class names to the app shell, header, navigation, and main content.
+- **Options considered:** Add a large global stylesheet first, or style the shared layout as a local first slice; criteria included keeping the staged approach and establishing consistent page spacing.
+- **Decision & justification:** Start with the shared layout and navigation because it provides the base shell for the catalog pages.
+- **Concepts explained:** The layout CSS establishes global basics such as box sizing and page font while local classes control the header, navigation, and centered main area.
+- **TODO:** Style the search form and character catalog next.
+
+## 2026-12-21 — Search and character catalog styles
+
+- **Did:** Added `src/SearchForm.css` and `src/pages/CharactersPage.css`, and connected local class names to the search form, character grid, cards, pagination, loading, and error states.
+- **Options considered:** Style the catalog and search together or keep them in separate slices; criteria included visual dependency and keeping the staged implementation understandable.
+- **Decision & justification:** Style the search and catalog together because they form the main catalog interaction on the same page.
+- **Concepts explained:** Responsive grid columns adapt to available width, and card/pagination classes keep interactive states visually consistent.
+- **TODO:** Style the remaining About and 404 pages, then run formatting and build checks.
+
+## 2026-12-21 — About and 404 styles
+
+- **Did:** Added `src/App.css` for the About page and `src/pages/NotFoundPage.css` for the 404 page; added matching class names and a clear return link in the 404 view.
+- **Options considered:** Leave secondary pages as placeholders or give them simple local layouts; criteria included visible route states and the staged project-wide styling goal.
+- **Decision & justification:** Add concise local card-style layouts to complete the visible route states.
+- **Concepts explained:** Section and panel styles reuse the same border, background, radius, and spacing language established in the shared layout.
+- **TODO:** Run format, lint, and build checks; inspect responsive behavior if browser tooling is available.
+
+## 2026-12-21 — Character panel modal overlay
+
+- **Did:** Wrapped `CharacterPanel` in a fixed full-screen overlay and kept the existing close link above the panel content.
+- **Options considered:** Use an HTML `dialog` element, or an `aside` with a fixed CSS overlay; criteria included simplicity and preserving the current component structure.
+- **Decision & justification:** `aside + overlay` — "простая реализация".
+- **Concepts explained:** A fixed overlay covers the viewport, while a centered panel with an elevated `z-index` stays above the catalog.
+- **TODO:** Verify that closing restores focus and that the catalog remains usable outside the modal.
+
+## 2026-12-21 — Module path correction
+
+- **Did:** Corrected imports after components were moved into local folders, and restored `CharacterDetailRoute` to `src/components/CharacterDetailRoute.tsx`.
+- **Options considered:** Leave the route component inside the CharacterPanel folder and add nested imports, or restore it to the shared components directory; criteria included keeping route-level components at the module boundary and avoiding unnecessary folder coupling.
+- **Decision & justification:** Restore `CharacterDetailRoute` to `src/components` and update imports to match the real folder structure.
+- **Concepts explained:** Relative imports depend on the current file location, so moving a file requires checking every parent and child path.
+- **TODO:** Run build and formatting checks.

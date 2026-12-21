@@ -1,0 +1,24 @@
+.about-page {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 32px;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  background: #ffffff;
+  box-shadow: 0 4px 16px rgb(31 78 121 / 6%);
+}
+
+.about-page h1,
+.about-page p {
+  margin-top: 0;
+}
+
+.about-page p {
+  margin-bottom: 0;
+  color: #62748a;
+  line-height: 1.6;
+}
+
+html:has(.character-panel-overlay) {
+  overflow: hidden;
+}

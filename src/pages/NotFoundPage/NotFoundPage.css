@@ -1,0 +1,33 @@
+.not-found-page {
+  max-width: 720px;
+  margin: 24px auto;
+  padding: 48px 32px;
+  border: 1px solid #dbe3ec;
+  border-radius: 12px;
+  background: #ffffff;
+  text-align: center;
+  box-shadow: 0 4px 16px rgb(31 78 121 / 6%);
+}
+
+.not-found-page h1 {
+  margin: 0 0 12px;
+}
+
+.not-found-page p {
+  margin: 0 0 20px;
+  color: #62748a;
+}
+
+.not-found-page__link {
+  display: inline-block;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: #1f4e79;
+  color: #ffffff;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.not-found-page__link:hover {
+  background: #163b5c;
+}
