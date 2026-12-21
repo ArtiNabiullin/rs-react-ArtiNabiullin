@@ -210,11 +210,27 @@
 
 ## 2026-12-20 — Starting the E2E learning block
 
-- **Did:** Replaced the stale Playwright smoke test with checks for the unknown-route 404 and return link. `pnpm e2e` ran 4 tests: 3 passed; the click-navigation test failed because it expected `/characters` while the app correctly redirects to `/characters?page=1`.
+- **Did:** Added Playwright checks for the unknown-route 404 and return link. Latest `pnpm e2e`: 3 of 4 tests pass; the click-navigation test expects `/characters`, while the app correctly navigates to `/characters?page=1`.
 - **Options considered:** Start with the 404 flow, search flow, or pagination flow; criteria included how many parts of the app each test requires and whether it depends on the external API. The E2E tests will use inline user actions, and the planned suite still covers pagination, detail open/close, search, and 404.
 - **Decision & justification:** Begin with unknown-route 404 because it is "проще в понимании".
 - **Concepts explained:** Playwright uses a browser page fixture, role-based locators, and auto-waiting assertions; the configured webServer builds and previews the app.
-- **TODO:** Adjust the click test's URL expectation to allow the required `page=1` query, rerun E2E, then practice a search flow using `fill` and `click`; write a unit/RTL test after the E2E exercise. Detail-flow tests wait until the detail route is implemented.
+- **TODO:** Update the click test to assert the actual URL including the required `page=1`, rerun E2E, then add E2E journeys for search, pagination, and opening/closing detail. Add unit/RTL tests for routing, pagination, and details with network mocked.
+
+## 2026-12-21 — About page
+
+- **Did:** Observed that the student added a standalone About page with author name and GitHub profile. The required RS School React course link is not present in the inspected component yet.
+- **Options considered:** Keep About inline in the route tree or use a separate page component; criteria included keeping route configuration readable and page content in its own module.
+- **Decision & justification:** Use a separate `AboutPage` with author name and GitHub — Declined by student: a reason for the separate-component choice was not provided. Justification still owed.
+- **Concepts explained:** About is rendered through the shared layout's route outlet and linked from the navigation.
+- **TODO:** Add the RS School React course link; then continue the test block.
+
+## 2026-12-21 — GitHub Pages deployment approach
+
+- **Did:** Chose GitHub Actions for deployment, triggered only by pushes to `routing`; Vite's base path is supplied through `BASE_PATH`. Updated `vite.config.ts`, verified both the default local build and a Pages-prefixed build, and aligned the deployment workflow with Node.js 24 and pnpm 12.4.1.
+- **Options considered:** Publish on pushes to the working branch or only after merge into `routing`; set the Vite repository path directly in `vite.config.ts` or pass it from the workflow. Criteria included when a deploy should be public and whether deployment-specific configuration should live in Vite or the workflow.
+- **Decision & justification:** Publish after merge into `routing`, and pass the base path from the GitHub workflow — Declined by student: reasons for these choices were not provided. Justification still owed.
+- **Concepts explained:** GitHub Actions builds and publishes the `dist` artifact; Vite's `base` setting ensures asset URLs include the repository subpath on GitHub Pages.
+- **TODO:** Configure the repository's Pages source as GitHub Actions and verify the published site after a push to `routing`.
 
 ## 2026-12-20 — Generic API result for detail data
 
