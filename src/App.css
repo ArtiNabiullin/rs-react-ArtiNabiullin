@@ -1,0 +1,3 @@
+html:has(.character-panel-overlay) {
+  overflow: hidden;
+}

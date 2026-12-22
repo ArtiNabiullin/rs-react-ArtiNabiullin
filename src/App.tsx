@@ -1,3 +1,11 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { DashboardLayout } from './pages/DashboardLayout/DashboardLayout';
+import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
+import { CharactersPage } from './pages/CharactersPage/CharactersPage';
+import { CharacterDetailRoute } from './components/CharacterDetailRoute/CharacterDetailRoute';
+import './App.css';
+import { AboutPage } from './pages/AboutPage/AboutPage';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +16,17 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Character Catalog — start here</h1>
-      <p>
-        Open <code>TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>CLAUDE.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route element={<DashboardLayout />}>
+          <Route index element={<Navigate to="/characters" replace />} />
+          <Route path="characters" element={<CharactersPage />}>
+            <Route path=":id" element={<CharacterDetailRoute />} />
+          </Route>
+          <Route path="about" element={<AboutPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }

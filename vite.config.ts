@@ -19,6 +19,7 @@ import react from '@vitejs/plugin-react';
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [react()],
+  base: process.env.BASE_PATH || '/',
   test: {
     globals: true,
     environment: 'jsdom',
@@ -36,7 +37,13 @@ export default defineConfig({
         functions: 50,
         lines: 80,
       },
-      exclude: ['src/main.tsx', 'src/vite-env.d.ts', '**/*.config.*', '**/*.test.{ts,tsx}'],
+      exclude: [
+        'src/main.tsx',
+        'src/vite-env.d.ts',
+        'src/**/*.css',
+        '**/*.config.*',
+        '**/*.test.{ts,tsx}',
+      ],
     },
   },
 });
