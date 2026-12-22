@@ -1,4 +1,4 @@
-import { Link, Outlet } from 'react-router';
+import { NavLink, Outlet } from 'react-router';
 import './DashboardLayout.css';
 
 export function DashboardLayout() {
@@ -6,12 +6,12 @@ export function DashboardLayout() {
     <div className="app-shell">
       <header className="app-header">
         <nav className="app-nav" aria-label="Primary navigation">
-          <Link className="app-nav__link" to="/characters">
+          <NavLink className="app-nav__link" to="/characters">
             Characters
-          </Link>
-          <Link className="app-nav__link" to="/about">
+          </NavLink>
+          <NavLink className="app-nav__link" to="/about">
             About
-          </Link>
+          </NavLink>
         </nav>
       </header>
       <main className="app-main">
