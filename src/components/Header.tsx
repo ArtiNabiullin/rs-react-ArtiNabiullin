@@ -6,7 +6,7 @@ export function Header() {
       <h1>Mini-Shop</h1>
       <nav>
         <NavLink to={'/catalog'}>Catalog</NavLink>
-        <NavLink to={'/basket'}>Basket</NavLink>
+        <NavLink to={'/cart'}>Cart</NavLink>
       </nav>
     </header>
   );

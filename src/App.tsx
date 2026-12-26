@@ -1,7 +1,7 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
 import { Layout } from './components/Layout';
 import { CatalogPage } from './pages/ProductsPage/CatalogPage';
-import { BascetPage } from './pages/BascetPage/BascetPage';
+import { CartPage } from './pages/CartPage/CartPage';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 
 /**
@@ -19,7 +19,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<Navigate to="/catalog" replace />} />
           <Route path="catalog" element={<CatalogPage />}></Route>
-          <Route path="basket" element={<BascetPage />}></Route>
+          <Route path="cart" element={<CartPage />}></Route>
           <Route path="*" element={<NotFoundPage />}></Route>
         </Route>
       </Routes>

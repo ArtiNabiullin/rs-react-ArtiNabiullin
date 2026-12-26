@@ -91,3 +91,11 @@
 - **Decision & justification:** Implemented the previously selected cart state design.
 - **Concepts explained:** The `cart` key in the store contains the cart slice state.
 - **TODO:** Add and verify decrement/removal reducers.
+
+## 2026-12-26 — Adding cart quantity controls
+
+- **Did:** Added increment, decrement, and remove reducers; decrementing a missing item is a no-op, and decrementing one removes the item.
+- **Options considered:** Applied the chosen quantity behavior: repeated adds increase, decrement from one removes, and explicit removal deletes the entry.
+- **Decision & justification:** Implemented the previously recorded cart behavior.
+- **Concepts explained:** `delete` removes an item's ID from the cart map; the missing-item guard prevents invalid quantity updates.
+- **TODO:** Export actions together and add focused reducer tests before wiring the UI.

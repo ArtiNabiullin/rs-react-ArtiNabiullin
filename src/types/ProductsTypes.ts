@@ -6,3 +6,7 @@ export type ProductsType = {
   category: string;
   image: string;
 };
+
+export interface ProductCardProps {
+  product: ProductsType;
+}
