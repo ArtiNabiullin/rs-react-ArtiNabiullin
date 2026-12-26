@@ -1,3 +1,9 @@
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
+import { Layout } from './components/Layout';
+import { CatalogPage } from './pages/ProductsPage/CatalogPage';
+import { BascetPage } from './pages/BascetPage/BascetPage';
+import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
+
 /**
  * Placeholder starting point.
  *
@@ -8,13 +14,15 @@
  */
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Navigate to="/catalog" replace />} />
+          <Route path="catalog" element={<CatalogPage />}></Route>
+          <Route path="basket" element={<BascetPage />}></Route>
+          <Route path="*" element={<NotFoundPage />}></Route>
+        </Route>
+      </Routes>
+    </BrowserRouter>
   );
 }
