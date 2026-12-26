@@ -18,7 +18,9 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Navigate to="/catalog" replace />} />
-          <Route path="catalog" element={<CatalogPage />}></Route>
+          <Route path="catalog" element={<CatalogPage />}>
+            <Route path="cart" element={<CartPage />}></Route>
+          </Route>
           <Route path="cart" element={<CartPage />}></Route>
           <Route path="*" element={<NotFoundPage />}></Route>
         </Route>

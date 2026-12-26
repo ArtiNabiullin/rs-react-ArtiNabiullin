@@ -99,3 +99,19 @@
 - **Decision & justification:** Implemented the previously recorded cart behavior.
 - **Concepts explained:** `delete` removes an item's ID from the cart map; the missing-item guard prevents invalid quantity updates.
 - **TODO:** Export actions together and add focused reducer tests before wiring the UI.
+
+## 2026-12-26 — Choosing cart summary placement
+
+- **Did:** Chose a compact, always-visible fixed summary at the screen edge.
+- **Options considered:** Fixed summary or expandable header summary; considered visibility, content overlap, and mobile usability.
+- **Decision & justification:** Always-visible fixed summary — “пользователю будет удобно видеть количество товаров и общ суммму перед глазами”.
+- **Concepts explained:** The shared `Layout` remains mounted while nested route content in `Outlet` changes.
+- **TODO:** Implement the shared summary calculations and fixed-position component.
+
+## 2026-12-26 — Sharing cart calculations
+
+- **Did:** Chose shared selectors/helper calculations for CartPage and the fixed summary.
+- **Options considered:** Reuse common selectors/helper or duplicate calculation in the summary; considered duplication, simplicity, and testing.
+- **Decision & justification:** Shared calculations — “более удобно”.
+- **Concepts explained:** CartPage's local render calculations are not available to components rendered on other routes.
+- **TODO:** Extract and test shared cart summary calculations.

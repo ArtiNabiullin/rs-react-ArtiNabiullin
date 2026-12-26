@@ -1,17 +1,12 @@
-import { useGetProductsQuery } from '../../api/productsApi';
-import { useAppSelector } from '../../store/store';
+import { useCartSummary } from '../../components/useCartSummary';
 import { ProductCard } from '../ProductsPage/ProductCard';
 
 export function CartPage() {
-  const cartItem = useAppSelector((state) => state.cart);
-  const { data: products } = useGetProductsQuery();
-  const cartProducts = products?.filter((product) => cartItem[product.id] > 0) || [];
-  const totalCount = cartProducts?.reduce((sum, product) => sum + cartItem[product.id], 0);
-  const totalPrice = cartProducts?.reduce(
-    (sum, product) => sum + product.price * cartItem[product.id],
-    0,
-  );
+  const { cartProducts, totalCount, totalPrice, isLoading } = useCartSummary();
 
+  if (isLoading) {
+    return <p>Loading...</p>;
+  }
   if (cartProducts?.length === 0) {
     return <p>Cart is empty</p>;
   }

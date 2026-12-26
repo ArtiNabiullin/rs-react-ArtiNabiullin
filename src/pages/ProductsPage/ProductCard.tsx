@@ -1,4 +1,4 @@
-import { decreaseCart, increaseCart } from '../../store/cartSlice';
+import { decreaseCart, deleteFromCart, increaseCart } from '../../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../../store/store';
 import type { ProductCardProps } from '../../types/ProductsTypes';
 
@@ -21,6 +21,9 @@ export function ProductCard({ product }: ProductCardProps) {
           <span>{count}</span>
           <button type="button" onClick={() => dispatch(increaseCart(product.id))}>
             +
+          </button>
+          <button type="button" onClick={() => dispatch(deleteFromCart(product.id))}>
+            Remove
           </button>
         </div>
       ) : (
