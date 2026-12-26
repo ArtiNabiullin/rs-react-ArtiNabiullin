@@ -51,3 +51,43 @@
 - **Decision & justification:** Implemented the previously selected RTK Query approach.
 - **Concepts explained:** The endpoint's `ProductsType[]` result and generated hook provide the catalog data and request status.
 - **TODO:** Connect the API reducer and middleware to the store, then provide the store to React.
+
+## 2026-12-26 — Choosing the router
+
+- **Did:** Confirmed React Router as the routing approach already used by the app.
+- **Options considered:** React Router, TanStack Router, or no router; weighed navigation needs, setup, prior experience, and read `docs/router.md`.
+- **Decision & justification:** React Router — “уже реализовывал его и он пока удобнее чем танстак”.
+- **Concepts explained:** Existing route code is implementation; the choice and reason are now recorded.
+- **TODO:** Inspect the catalog in the running app before building the cart.
+
+## 2026-12-26 — Choosing cart state shape
+
+- **Did:** Chose an object keyed by product ID to hold cart quantities.
+- **Options considered:** Array of `{ productId, quantity }` entries or an object keyed by product ID; compared lookup/update, product details, selectors, and tests; read the Redux Toolkit guide in `docs/state-management.md`.
+- **Decision & justification:** “У наших товаров не так много полей — будет проще при работе с товарами обращаться напрямую к id карточки, чем каждый раз перебирать массивы”.
+- **Concepts explained:** Cart stores ID-to-quantity; product details remain in the RTK Query cache.
+- **TODO:** Decide quantity action behavior before implementing the cart slice.
+
+## 2026-12-26 — Choosing cart quantity behavior
+
+- **Did:** Chose to increment quantity when adding an existing item and remove the item when decrementing from one.
+- **Options considered:** Increment on repeat add or leave unchanged; remove at quantity one or keep one and require separate removal; considered user-visible behavior.
+- **Decision & justification:** “То что я указал уже удобнее для юзера”.
+- **Concepts explained:** The cart's quantity rules determine reducer behavior and focused tests.
+- **TODO:** Implement the cart slice in small steps.
+
+## 2026-12-26 — Adding the cart increment action
+
+- **Did:** Added a typed cart slice action that initializes an item's quantity to one and increments it on repeat add.
+- **Options considered:** Applied the previously selected object-by-ID state and add behavior.
+- **Decision & justification:** Implemented the recorded cart state and action decisions.
+- **Concepts explained:** Redux Toolkit uses Immer so reducer draft updates produce immutable state.
+- **TODO:** Format the slice, register its reducer in the store, then add decrement/remove behavior.
+
+## 2026-12-26 — Registering cart state
+
+- **Did:** Formatted the cart slice, clarified its action names, and registered its reducer in the Redux store.
+- **Options considered:** Added the cart reducer alongside the RTK Query reducer so cart state and API cache remain separate.
+- **Decision & justification:** Implemented the previously selected cart state design.
+- **Concepts explained:** The `cart` key in the store contains the cart slice state.
+- **TODO:** Add and verify decrement/removal reducers.
