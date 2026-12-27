@@ -1,6 +1,6 @@
 import { decreaseCart, deleteFromCart, increaseCart } from '../../store/cartSlice';
 import { useAppDispatch, useAppSelector } from '../../store/store';
-import type { ProductCardProps } from '../../types/ProductsTypes';
+import type { ProductCardProps } from '../../types/productsTypes';
 
 export function ProductCard({ product }: ProductCardProps) {
   const dispatch = useAppDispatch();

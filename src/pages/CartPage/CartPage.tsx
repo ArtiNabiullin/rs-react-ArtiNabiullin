@@ -1,4 +1,4 @@
-import { useCartSummary } from '../../components/useCartSummary';
+import { useCartSummary } from '../../hooks/useCartSummary';
 import { ProductCard } from '../ProductsPage/ProductCard';
 
 export function CartPage() {
