@@ -115,3 +115,11 @@
 - **Decision & justification:** Shared calculations — “более удобно”.
 - **Concepts explained:** CartPage's local render calculations are not available to components rendered on other routes.
 - **TODO:** Extract and test shared cart summary calculations.
+
+## 2026-12-28 — Organizing basic styles
+
+- **Did:** Prepared to place the basic application styles in CSS files beside the components and pages that use them.
+- **Options considered:** Component-adjacent CSS, a single `src/App.css`, or a hybrid with global and page-local CSS; weighed simple structure and ease of finding styles.
+- **Decision & justification:** CSS рядом с компонентами — “Сохранить простую структуру и легче находить стили нужного компонента”.
+- **Concepts explained:** Adjacent styles keep each component's presentation close to its markup and are imported only by the component that needs them.
+- **TODO:** Add the styles and verify the catalog, cart, navigation, theme, and not-found views.

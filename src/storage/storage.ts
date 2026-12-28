@@ -1,4 +1,4 @@
-import type { CartState } from '../types/StorageTypes';
+import type { CartState } from '../types/storageTypes';
 
 const CARD_STORAGE_KEY = 'app_cart';
 

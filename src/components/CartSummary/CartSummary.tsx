@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
-import { useCartSummary } from '../hooks/useCartSummary';
+import './CartSummary.css';
+import { useCartSummary } from '../../hooks/useCartSummary';
 
 export function CartSummary() {
   const { totalCount, totalPrice } = useCartSummary();

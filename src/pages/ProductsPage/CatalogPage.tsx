@@ -1,17 +1,21 @@
 import { useGetProductsQuery } from '../../api/productsApi';
-import { CartSummary } from '../../components/CartSummary';
 import { ProductCard } from './ProductCard';
+import './CatalogPage.css';
+import { CartSummary } from '../../components/CartSummary/CartSummary';
 
 export function CatalogPage() {
   const { data: products, isLoading, isError } = useGetProductsQuery();
 
-  if (isLoading) return <p>Loading products...</p>;
-  if (isError) return <p>An error occurred during loading!</p>;
+  if (isLoading) return <p className="catalog-status">Loading products...</p>;
+  if (isError)
+    return (
+      <p className="catalog-status catalog-status--error">An error occurred during loading!</p>
+    );
 
   return (
     <>
       <CartSummary />
-      <div>
+      <div className="catalog-grid">
         {products?.map((product) => (
           <ProductCard key={product.id} product={product} />
         ))}

@@ -1,5 +1,5 @@
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import { Layout } from './components/Layout';
+import { Layout } from './components/Layout/Layout';
 import { CatalogPage } from './pages/ProductsPage/CatalogPage';
 import { CartPage } from './pages/CartPage/CartPage';
 import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
