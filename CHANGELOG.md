@@ -123,3 +123,67 @@
 - **Decision & justification:** CSS рядом с компонентами — “Сохранить простую структуру и легче находить стили нужного компонента”.
 - **Concepts explained:** Adjacent styles keep each component's presentation close to its markup and are imported only by the component that needs them.
 - **TODO:** Add the styles and verify the catalog, cart, navigation, theme, and not-found views.
+
+## 2026-12-27 — Rendering the cart view
+
+- **Did:** Added cart-page rendering from shared cart calculations, including total items, total price, empty-cart state, and product cards.
+- **Options considered:** The implementation uses the shared `useCartSummary` hook; the alternatives discussed at the time are not recorded.
+- **Decision & justification:** Unresolved (not student's call) — the original decision and justification were not present in the existing log.
+- **Concepts explained:** A cart entry stores only product ID and quantity; product details come from the RTK Query cache.
+- **TODO:** Verify quantity controls and persistence through unit and E2E tests.
+
+## 2026-12-27 — Persisting the cart
+
+- **Did:** Added `localStorage` load/save helpers and registered a listener middleware that saves cart changes.
+- **Options considered:** The implementation uses storage helpers and a store listener; the alternatives discussed at the time are not recorded.
+- **Decision & justification:** Unresolved (not student's call) — the original decision and justification were not present in the existing log.
+- **Concepts explained:** The store is rehydrated from saved cart data during initialization, and subsequent cart actions trigger persistence.
+- **TODO:** Add storage and reducer tests for load, save, and quantity edge cases.
+
+## 2026-12-27 — Adding theme Context
+
+- **Did:** Added the theme provider, theme toggle, localStorage persistence, and `data-theme` attribute update.
+- **Options considered:** The implementation uses React Context; the alternatives discussed at the time are not recorded.
+- **Decision & justification:** Unresolved (not student's call) — the original decision and justification were not present in the existing log.
+- **Concepts explained:** Context consumers read the theme and toggle function; the effect is the only direct DOM/theme synchronization in the app.
+- **TODO:** Add provider, hook-error, toggle, and persistence unit tests.
+
+## 2026-12-29 — Adding Playwright E2E coverage
+
+- **Did:** Added Playwright journeys for theme switching/persistence, adding to cart, quantity controls, cart navigation, and reload persistence.
+- **Options considered:** The specs use a local API fixture and inline selectors; the alternatives discussed at the time are not recorded.
+- **Decision & justification:** Unresolved (not student's call) — the original decision and justification were not present in the existing log.
+- **Concepts explained:** `page.route` replaces network data for stable E2E setup, and navigation/reload checks verify persisted behavior.
+- **TODO:** Finish unit coverage and verify all unit tests against the coverage thresholds.
+
+## 2026-12-29 — Choosing the unit test strategy
+
+- **Did:** Started store-first unit tests using short, beginner-level cases with one or two assertions each.
+- **Options considered:** Store-first, component-first, or balanced coverage; compared setup effort and whether tests catch reducer, selector, Context, and UI behavior. For the coverage target, either keep only the simplest tests below 80% or add more small cases until the target is met.
+- **Decision & justification:** Store-first — «потому что вся логика завязана на сторе».
+- **Concepts explained:** Store tests cover cart behavior and state transformations before component and Context tests verify integration; each test can stay focused even when the suite has multiple cases.
+- **TODO:** Continue adding simple tests until coverage reaches 80%; verify tests, lint, formatting, and build.
+
+## 2026-12-29 — Keeping unit tests beginner-friendly
+
+- **Did:** Adjusted the test-writing approach to keep each case simple and limited to one or two assertions.
+- **Options considered:** Keep only basic tests and accept coverage below 80%, or add more short cases until the configured 80% threshold is met.
+- **Decision & justification:** Add small tests until the threshold is met.
+- **Concepts explained:** A larger number of small tests can keep each test understandable while increasing overall coverage.
+- **TODO:** Finish the remaining simple coverage cases and run project checks.
+
+## 2026-12-29 — Completing unit tests
+
+- **Did:** Added simple reducer, storage, theme, cart summary, cart page, and product card tests; the suite now has 22 passing tests.
+- **Options considered:** Kept to the chosen store-first strategy and added short component cases only where needed for the coverage target.
+- **Decision & justification:** Used one or two assertions per test and added small cases until statement coverage exceeded the required 80%.
+- **Concepts explained:** Reducers can be tested by comparing the returned state; RTL tests can check visible output and user actions.
+- **TODO:** Unit tests are complete. Earlier implementation decisions marked unresolved still need the student's original rationale if available.
+
+## 2026-12-29 — Covering successful catalog loading
+
+- **Did:** Added an RTL test with a local API response and verified that the catalog renders the product after loading.
+- **Options considered:** Test the second theme toggle, non-empty cart rendering, or successful catalog loading; weighed behavior relevance and keeping the test simple.
+- **Decision & justification:** Declined — chose successful catalog loading but gave no reason. Justification still owed.
+- **Concepts explained:** A successful query should replace the loading state with rendered product cards.
+- **TODO:** Branch coverage is now 84.37%; justification still owed.
