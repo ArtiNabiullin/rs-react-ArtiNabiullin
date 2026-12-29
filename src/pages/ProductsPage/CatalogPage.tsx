@@ -1,7 +1,7 @@
 import { useGetProductsQuery } from '../../api/productsApi';
 import { ProductCard } from './ProductCard';
-import './CatalogPage.css';
 import { CartSummary } from '../../components/CartSummary/CartSummary';
+import './CatalogPage.css';
 
 export function CatalogPage() {
   const { data: products, isLoading, isError } = useGetProductsQuery();
