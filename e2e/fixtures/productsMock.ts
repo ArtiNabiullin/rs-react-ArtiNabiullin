@@ -1,5 +1,13 @@
 import { Page } from '@playwright/test';
-import type { ProductsType } from '../../src/types/productsTypes';
+
+type ProductsType = {
+  id: number;
+  title: string;
+  price: number;
+  description: string;
+  category: string;
+  image: string;
+};
 
 export const productsMock: ProductsType[] = [
   {
