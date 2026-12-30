@@ -6,8 +6,8 @@ import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
 
 export const AppRoute = () => (
   <Routes>
-    <Route element={<Layout />}>
-      <Route index element={<Navigate to="/catalog" replace />} />
+    <Route path="/" element={<Layout />}>
+      <Route index element={<Navigate to="catalog" replace />} />
       <Route path="catalog" element={<CatalogPage />}>
         <Route path="cart" element={<CartPage />}></Route>
       </Route>
