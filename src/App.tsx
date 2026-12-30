@@ -13,7 +13,7 @@ import { AppRoute } from './AppRoute';
 export function App() {
   return (
     <ThemeProvider>
-      <HashRouter basename={import.meta.env.BASE_URL}>
+      <HashRouter>
         <AppRoute />
       </HashRouter>
     </ThemeProvider>
