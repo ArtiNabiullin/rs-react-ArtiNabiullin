@@ -1,9 +1,6 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router';
-import { Layout } from './components/Layout/Layout';
-import { CatalogPage } from './pages/ProductsPage/CatalogPage';
-import { CartPage } from './pages/CartPage/CartPage';
-import { NotFoundPage } from './pages/NotFoundPage/NotFoundPage';
+import { HashRouter } from 'react-router';
 import { ThemeProvider } from './context/Theme/ThemeContext';
+import { AppRoute } from './AppRoute';
 
 /**
  * Placeholder starting point.
@@ -16,18 +13,9 @@ import { ThemeProvider } from './context/Theme/ThemeContext';
 export function App() {
   return (
     <ThemeProvider>
-      <BrowserRouter basename={import.meta.env.BASE_URL}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<Navigate to="/catalog" replace />} />
-            <Route path="catalog" element={<CatalogPage />}>
-              <Route path="cart" element={<CartPage />}></Route>
-            </Route>
-            <Route path="cart" element={<CartPage />}></Route>
-            <Route path="*" element={<NotFoundPage />}></Route>
-          </Route>
-        </Routes>
-      </BrowserRouter>
+      <HashRouter basename={import.meta.env.BASE_URL}>
+        <AppRoute />
+      </HashRouter>
     </ThemeProvider>
   );
 }

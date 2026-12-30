@@ -187,3 +187,7 @@
 - **Decision & justification:** Declined — chose successful catalog loading but gave no reason. Justification still owed.
 - **Concepts explained:** A successful query should replace the loading state with rendered product cards.
 - **TODO:** Branch coverage is now 84.37%; justification still owed.
+
+## Short written rationale (in README.md or CHANGELOG.md) explaining why theme is in Context and cart is in the store:
+
+I’ll try to explain it the way I’ve come to understand it) In this context, all elements subscribed to it get re-rendered; therefore, it’s best suited for components with simple logic that don’t update very often—which makes it very convenient for theming. Conversely, a state manager is typically used for components with more complex logic, frequent updates, and constant re-rendering.
